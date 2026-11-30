@@ -52,6 +52,7 @@ import { BookingSubmission } from '../../models/tantra.models';
         <div class="flex flex-col gap-1">
           <h1 class="font-editorial text-3xl sm:text-4xl lg:text-5xl text-neutral-dark tracking-tight leading-tight font-semibold">
             {{ appConfig.brandName }}
+            <span class="sr-only"> en Barcelona</span>
           </h1>
           <p class="font-editorial italic font-normal text-xl sm:text-2xl text-primary">
             {{ appConfig.tagline }}
@@ -70,6 +71,10 @@ import { BookingSubmission } from '../../models/tantra.models';
           <img
             [src]="appConfig.images.hero"
             alt="Pareja conectando conscientemente en Barcelona"
+            width="512"
+            height="279"
+            fetchpriority="high"
+            decoding="async"
             class="w-full h-full object-cover"
           />
           <div
@@ -144,6 +149,10 @@ import { BookingSubmission } from '../../models/tantra.models';
             <img
               [src]="appConfig.images.somaticTouch"
               alt="Manos en contacto somático y regulación vagal consciente"
+              width="512"
+              height="382"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover"
             />
             <div
@@ -185,6 +194,10 @@ import { BookingSubmission } from '../../models/tantra.models';
           <img
             [src]="appConfig.images.homeRituals"
             alt="Pareja compartiendo un momento íntimo de conexión somática"
+            width="512"
+            height="286"
+            loading="lazy"
+            decoding="async"
             class="w-full h-56 sm:h-64 object-cover"
           />
           <div class="p-4 bg-white text-center">
@@ -248,6 +261,10 @@ import { BookingSubmission } from '../../models/tantra.models';
             <img
               [src]="appConfig.images.forAll"
               alt="Pareja mayor abrazandose y conectando conscientemente en Barcelona"
+              width="1264"
+              height="848"
+              loading="lazy"
+              decoding="async"
               class="w-full h-full object-cover"
             />
             <div
@@ -289,6 +306,10 @@ import { BookingSubmission } from '../../models/tantra.models';
           <img
             [src]="appConfig.images.privateSessions"
             alt="Pareja abrazada frente con frente en sintonía somática profunda"
+            width="512"
+            height="382"
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
           <div

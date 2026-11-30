@@ -12,6 +12,10 @@ import { TherapistProfile } from '../../models/tantra.models';
           <img
             [src]="therapist().portraitUrl"
             [alt]="therapist().name"
+            width="512"
+            height="512"
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover"
           />
         </div>

@@ -15,6 +15,10 @@ import { isWorkshopDatePast, nextWorkshopDate } from '../../utils/workshop-dates
         <img
           [src]="workshop().imageUrl"
           [alt]="workshop().title"
+          width="512"
+          height="286"
+          loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
         />
         <div

@@ -77,6 +77,10 @@ import { APP_CONFIG, SESSIONS_DATA } from '../../data/tantra-data';
         <img
           [src]="appConfig.images.privateSessions"
           alt="Sesión de acompañamiento íntimo consciente"
+          width="512"
+          height="382"
+          loading="lazy"
+          decoding="async"
           class="w-full h-full object-cover"
         />
         <div class="absolute bottom-3 left-3 bg-surface/95 backdrop-blur-md px-3 py-1 rounded-full text-primary text-xs font-semibold flex items-center gap-1.5">

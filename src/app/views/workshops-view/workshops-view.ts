@@ -34,10 +34,10 @@ import { APP_CONFIG, FAQ_DATA, WORKSHOP_DATA } from '../../data/tantra-data';
 
       <!-- Practical Notes -->
       <section class="bg-surface-variant p-6 rounded-2xl border border-neutral/8 flex flex-col gap-3">
-        <h4 class="font-editorial text-lg text-neutral-dark font-medium flex items-center gap-2">
+        <h2 class="font-editorial text-lg text-neutral-dark font-medium flex items-center gap-2">
           <span class="material-symbols-outlined text-secondary">info</span>
           <span>Información Práctica para Asistir</span>
-        </h4>
+        </h2>
         <ul class="text-xs sm:text-sm text-neutral-muted space-y-2 pl-4 list-disc">
           <li><strong>Ubicación:</strong> Casa Lazar · C/ Pere IV, 29, 7º 4ª Ático, 08018 Barcelona (Metro &lt;M&gt; Bogatell L4).</li>
           <li><strong>Instalaciones:</strong> Sala de 80 m² con abundante luz natural y equipo de sonido, acondicionada acústicamente, zona de recepción y terraza de 30 m² con vistas al mar.</li>
@@ -49,9 +49,9 @@ import { APP_CONFIG, FAQ_DATA, WORKSHOP_DATA } from '../../data/tantra-data';
 
       <!-- Workshop FAQs Section -->
       <section class="flex flex-col gap-4">
-        <h4 class="font-editorial text-xl text-neutral-dark font-medium">
+        <h2 class="font-editorial text-xl text-neutral-dark font-medium">
           Dudas Frecuentes sobre el Taller
-        </h4>
+        </h2>
         <div class="flex flex-col gap-3">
           @for (faq of faqs; track faq.id) {
             <app-faq-accordion

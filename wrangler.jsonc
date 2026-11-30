@@ -10,7 +10,10 @@
   // Build prerenderizado de Angular (ng build) → sitio 100% estático.
   // Las peticiones a assets estáticos no consumen cuota ni CPU.
   "assets": {
-    "directory": "./dist/app/browser"
+    "directory": "./dist/app/browser",
+    // Sirve /talleres (sin barra final) y redirige /talleres/ a esa URL.
+    // Así canonical, sitemap y enlaces internos coinciden y no hay 307.
+    "html_handling": "drop-trailing-slash"
   },
 
   // Sin observabilidad: este Worker no ejecuta código, solo sirve archivos.
