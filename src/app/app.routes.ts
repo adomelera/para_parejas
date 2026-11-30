@@ -39,6 +39,27 @@ export const routes: Routes = [
     data: { seo: PAGE_SEO.espacio }
   },
   {
+    path: 'aviso-legal',
+    loadComponent: () =>
+      import('./views/legal-view/legal-view').then((m) => m.LegalViewComponent),
+    title: PAGE_SEO.avisoLegal.title,
+    data: { seo: PAGE_SEO.avisoLegal, legal: 'aviso-legal' }
+  },
+  {
+    path: 'privacidad',
+    loadComponent: () =>
+      import('./views/legal-view/legal-view').then((m) => m.LegalViewComponent),
+    title: PAGE_SEO.privacidad.title,
+    data: { seo: PAGE_SEO.privacidad, legal: 'privacidad' }
+  },
+  {
+    path: 'cookies',
+    loadComponent: () =>
+      import('./views/legal-view/legal-view').then((m) => m.LegalViewComponent),
+    title: PAGE_SEO.cookies.title,
+    data: { seo: PAGE_SEO.cookies, legal: 'cookies' }
+  },
+  {
     path: '**',
     redirectTo: ''
   }

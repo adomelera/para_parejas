@@ -40,8 +40,8 @@ Estos cambios están en local y **se publican al hacer push a `main`** (el workf
 **Debilidades actuales**
 
 - Solo cinco URLs indexables y ningún contenido informacional: es difícil captar búsquedas que no sean de marca o de cola muy corta.
-- No hay Search Console, Bing Webmaster, analítica ni ficha de Google Business Profile: ahora mismo no se puede saber qué se busca ni qué convierte.
-- Faltan páginas legales (aviso legal, privacidad y cookies). Además de ser obligatorias para formularios y campañas, Google Ads las revisa.
+- Falta la ficha de Google Business Profile: sin ella es muy difícil aparecer en el pack local de «tantra Barcelona». Search Console, Bing y GA4 ya están configurados (ver §4.0).
+- Las páginas legales están escritas (aviso legal, privacidad y cookies) y pendientes de publicar. Además de ser obligatorias para formularios y campañas, Google Ads las revisa.
 - Las fotos están a 512 px de ancho y se muestran a 672 px: en pantallas retina se ven blandas. Conviene reexportarlas a 1200-1600 px y en WebP/AVIF.
 - No hay pruebas sociales visibles (reseñas, testimonios con permiso, número de parejas acompañadas).
 
@@ -91,6 +91,18 @@ Regla: **una intención, una URL**. Si dos páginas compiten por la misma búsqu
 
 ## 4. Herramientas de webmaster: configuración
 
+### 4.0 Estado a 30 de noviembre de 2026
+
+| Herramienta | Estado |
+|---|---|
+| Search Console | Dominio `tantraparaparejas.com` verificado por DNS. Sitemap enviado y en estado «Correcto» con 5 URLs. El dominio conserva historial del sitio anterior (24 clics, 4 páginas indexadas); los avisos de «no indexadas» son redirecciones `www`/`http`/barra final y 404 antiguas. |
+| Bing Webmaster | Sitio importado desde Search Console y sitemap `sitemap.xml` enviado (en proceso de rastreo). |
+| GA4 | Propiedad «Tantra para Parejas» (566284637), flujo web https://tantraparaparejas.com, medición `G-3GKN6PCWZP`, conservación de datos a 14 meses y vinculada a Search Console. Banner de consentimiento: la etiqueta no se carga hasta aceptar. |
+| GA4 antigua | Propiedad 457216840 conservada como histórico: acumula unos 1.800 usuarios de los últimos 12 meses, así que no se borró. Su flujo ya no recibe datos nuevos y se le retiró la vinculación con Search Console para poder crearla en la propiedad activa. |
+| Legal | `/aviso-legal`, `/privacidad` y `/cookies` con NIF, domicilio y proveedores. Compiladas en local; **pendiente de publicar** con commit y push a `main`. |
+| Ficha de Google Business | Sin crear: requiere datos privados y verificación por vídeo o teléfono. |
+| Google Ads | Pendiente de abrir cuenta y validar el saldo gratuito. |
+
 ### 4.1 Google Search Console (prioridad máxima)
 
 1. Entra en https://search.google.com/search-console con la cuenta de Google de la web.
@@ -127,7 +139,7 @@ Es la palanca más rápida para «tantra Barcelona» y «terapia de pareja Barce
 
 Antes de gastar en Ads:
 
-- **GA4** con banner de consentimiento (RGPD/LSSI) y eventos: `click_whatsapp`, `submit_form`, `view_tarifas`.
+- **GA4** con banner de consentimiento (RGPD/LSSI) y eventos: `click_whatsapp` y `generate_lead` (envío del formulario). Marca ambos como eventos clave en Administrar → Eventos cuando aparezcan los primeros datos.
 - **Google Ads**: importar esos eventos como conversiones (WhatsApp = microconversión, formulario = conversión principal).
 - **Microsoft Clarity** (gratis): mapas de calor y grabaciones anonimizadas para ver dónde se pierde la gente en el formulario.
 

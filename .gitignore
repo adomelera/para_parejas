@@ -10,6 +10,9 @@
 /out-tsc
 /bazel-out
 
+# Estado local de Wrangler (servidor de desarrollo)
+.wrangler/
+
 # Node
 node_modules/
 npm-debug.log

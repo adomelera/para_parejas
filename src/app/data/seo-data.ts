@@ -155,5 +155,32 @@ export const PAGE_SEO = {
     image: '/images/couple_walking.jpg',
     imageWidth: 512,
     imageHeight: 279
+  } satisfies PageSeo,
+
+  avisoLegal: {
+    title: 'Aviso legal | Tantra para Parejas Barcelona',
+    description:
+      'Titular, actividad y condiciones de uso de tantraparaparejas.com, conforme al artículo 10 de la LSSI.',
+    image: DEFAULT_IMAGE,
+    imageWidth: 1264,
+    imageHeight: 848
+  } satisfies PageSeo,
+
+  privacidad: {
+    title: 'Política de privacidad | Tantra para Parejas',
+    description:
+      'Qué datos recoge la web, con qué finalidad, quién los trata y cómo ejercer tus derechos conforme al RGPD.',
+    image: DEFAULT_IMAGE,
+    imageWidth: 1264,
+    imageHeight: 848
+  } satisfies PageSeo,
+
+  cookies: {
+    title: 'Política de cookies | Tantra para Parejas',
+    description:
+      'Cookies y almacenamiento que usa la web, para qué sirven y cómo aceptarlas, rechazarlas o cambiar tu decisión.',
+    image: DEFAULT_IMAGE,
+    imageWidth: 1264,
+    imageHeight: 848
   } satisfies PageSeo
 };

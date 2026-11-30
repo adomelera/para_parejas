@@ -385,8 +385,8 @@ import { BookingSubmission } from '../../models/tantra.models';
         </div>
       </section>
 
-      <!-- REFINED EDITORIAL FOOTER INFO -->
-      <footer class="px-4 sm:px-6 py-10 max-w-2xl mx-auto w-full flex flex-col gap-4 text-center text-neutral-muted">
+      <!-- CIERRE EDITORIAL -->
+      <section class="px-4 sm:px-6 pt-10 pb-2 max-w-2xl mx-auto w-full flex flex-col gap-4 text-center text-neutral-muted">
         <div class="flex flex-col items-center gap-1.5">
           <div class="flex items-center gap-2 text-secondary">
             <span class="material-symbols-outlined text-[20px]">lock</span>
@@ -399,11 +399,7 @@ import { BookingSubmission } from '../../models/tantra.models';
           </p>
         </div>
 
-        <div class="pt-3 border-t border-neutral/8 text-xs text-neutral-subtle flex flex-col gap-1">
-          <p>© Tantra para Parejas Barcelona · Ado Melera</p>
-          <p>Barcelona / Molins de Rei · melera.ado&#64;gmail.com</p>
-        </div>
-      </footer>
+      </section>
     </div>
   `
 })

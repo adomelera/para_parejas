@@ -10,6 +10,7 @@ import {
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BookingSubmission } from '../../models/tantra.models';
+import { AnalyticsService } from '../../services/analytics.service';
 import { ContactService } from '../../services/contact.service';
 import { buildWhatsAppUrl, describePage } from '../../utils/whatsapp';
 
@@ -194,7 +195,13 @@ import { buildWhatsAppUrl, describePage } from '../../utils/whatsapp';
               class="mt-1 h-4 w-4 rounded text-primary border-neutral/20 focus:ring-primary"
             />
             <label for="consent" class="text-xs text-neutral-muted leading-relaxed cursor-pointer">
-              Entiendo que es un espacio basado en el consentimiento estricto, la confidencialidad y el respeto mutuo.
+              Entiendo que es un espacio basado en el consentimiento estricto y acepto que mis datos se usen para
+              responder a esta solicitud según la
+              <a
+                href="/privacidad"
+                class="text-secondary underline underline-offset-2 decoration-secondary/40 hover:decoration-secondary"
+                >política de privacidad</a
+              >.
             </label>
           </div>
           @if (form.controls.consentAgreed.touched && form.controls.consentAgreed.invalid) {
@@ -248,6 +255,7 @@ export class BookingFormComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly contactService = inject(ContactService);
+  private readonly analytics = inject(AnalyticsService);
 
   readonly contactForm = this.contactService;
 
@@ -267,7 +275,7 @@ export class BookingFormComponent {
     modalityLocation: new FormControl('Online (Videollamada)', { nonNullable: true }),
     preferredDate: new FormControl('', { nonNullable: true }),
     notes: new FormControl('', { nonNullable: true }),
-    consentAgreed: new FormControl(true, { nonNullable: true, validators: [Validators.requiredTrue] }),
+    consentAgreed: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }),
     botcheck: new FormControl(false, { nonNullable: true })
   });
 
@@ -368,6 +376,10 @@ export class BookingFormComponent {
       });
 
       this.submittedSuccess.set(true);
+      this.analytics.track('generate_lead', {
+        service_id: submission.serviceId,
+        modality: submission.modalityLocation
+      });
       this.submitBooking.emit(submission);
       this.resetForm();
       setTimeout(() => this.submittedSuccess.set(false), 8000);
@@ -390,7 +402,7 @@ export class BookingFormComponent {
       modalityLocation: serviceId === 'masaje-tantrico' ? 'En Molins de Rei (Consulta)' : 'Online (Videollamada)',
       preferredDate: this.initialPreferredDate(),
       notes: '',
-      consentAgreed: true,
+      consentAgreed: false,
       botcheck: false
     });
   }
