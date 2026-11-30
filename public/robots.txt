@@ -1,4 +1,19 @@
 User-agent: *
 Allow: /
 
+# Rastreadores que alimentan respuestas con búsqueda: si se bloquean, la web
+# deja de poder citarse en ChatGPT, Perplexity o Claude. Se dejan explícitos
+# para que una futura regla general no los tumbe por descuido.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 Sitemap: https://tantraparaparejas.com/sitemap.xml

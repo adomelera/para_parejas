@@ -316,3 +316,40 @@ Revisión mensual, una sola hoja:
 - Plazas vendidas por taller y sesiones cerradas.
 
 El objetivo del primer trimestre no es «ser el primero», sino **pasar de depender de Instagram a tener un flujo predecible**: ficha de Google + dos artículos + campaña de Ads medida.
+
+---
+
+## 10. Visibilidad en herramientas de IA (GEO)
+
+Lo que decide que ChatGPT, Perplexity, Claude o Copilot te citen es, casi siempre, **acceso + indexación + contenido extraíble**. No existe un truco de marcado.
+
+### 10.1 Quién tiene que poder entrar
+
+| Rastreador | Para qué sirve | Si se bloquea |
+|---|---|---|
+| `OAI-SearchBot` | Resultados de búsqueda de ChatGPT | **No apareces** en las respuestas de ChatGPT (sí como enlace de navegación) |
+| `PerplexityBot` | Resultados de Perplexity | **No apareces** en Perplexity |
+| `Claude-SearchBot` / `Claude-User` | Búsqueda y lectura puntual de Claude | Se reduce la visibilidad |
+| `Googlebot` | Índice de Google, incluidas AI Overviews y AI Mode | Fuera de Google y de sus respuestas generativas |
+| `Bingbot` | Índice de Bing, que alimenta Copilot | Fuera de Bing y de Copilot |
+| `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` | Solo entrenamiento | No afecta a la citación |
+
+Comprobado el 30 de noviembre de 2026: `tantraparaparejas.com` y `adomelera.com` devuelven 200 a `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot` y `bingbot`. En tantra, además, el `robots.txt` los deja explícitos para que no caigan por una regla general futura.
+
+### 10.2 Lo que no sirve
+
+- **`llms.txt`**: ninguna de las cinco grandes lo usa. Google lo dice sin rodeos: no necesita archivos especiales y no los tiene en cuenta. Publicarlo no ayuda ni perjudica; no es una palanca.
+- **Marcado especial para IA**: Google tampoco pide schema adicional. Los datos estructurados siguen valiendo para resultados enriquecidos, no como llave de citación.
+- **Bloquear a los bots de entrenamiento**: no cambia nada de cara a aparecer en respuestas; son decisiones de permisos, no de visibilidad.
+
+### 10.3 Lo que sí mueve la aguja
+
+1. **Ser fuente primaria de tus propios datos**: precios, fechas de taller, dirección, duración. Eso es lo que una IA cita y lo que nadie más puede aportar.
+2. **Evidencia extraíble en cada sección**: una definición, una cifra, una comparación o unos pasos. Los estudios de citas encuentran que la prosa genérica no se absorbe; los datos concretos sí.
+3. **Fecha de actualización y autoría con credenciales** visibles en las páginas de servicio.
+4. **Canal Bing al día** (sitemap, IndexNow): es el índice del que bebe Copilot y el único que ofrece un informe de citas, «AI Performance» en Bing Webmaster Tools.
+5. **Menciones en terceros** que las IAs recuperan: directorios, prensa local, colaboraciones. Sin comprar enlaces.
+
+### 10.4 Decisiones pendientes en adomelera.com
+
+Su `robots.txt` bloquea una lista larga de bots de IA. Entre ellos hay rastreadores de respuesta, no solo de entrenamiento: `Aranet-SearchBot`, `iAskBot`, `iaskspider`, `grok-agent`, `GrokBot` y `xAI-Grok`. Los tres grandes de búsqueda con IA (OpenAI, Perplexity, Claude) sí pasan, así que no urge; pero si quieres aparecer también en Grok y en buscadores con IA menores, esas líneas hay que quitarlas. Ese archivo parece generado desde Cloudflare (lleva el comentario `# Level: low`), así que el cambio se hace en el panel de Cloudflare, no en el repositorio de esta web.
