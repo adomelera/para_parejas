@@ -7,7 +7,7 @@ import { TherapistProfile } from '../../models/tantra.models';
   template: `
     <article class="bg-white rounded-2xl p-5 sm:p-7 border border-neutral/8 shadow-[0_4px_20px_rgba(44,45,42,0.04)] flex flex-col gap-5">
       <!-- Portrait & Intro -->
-      <div class="flex items-center gap-4">
+      <div class="flex items-start gap-4 sm:items-center">
         <div class="w-20 h-20 rounded-full overflow-hidden shrink-0 shadow-md border-2 border-surface bg-surface">
           <img
             [src]="therapist().portraitUrl"
@@ -19,27 +19,29 @@ import { TherapistProfile } from '../../models/tantra.models';
             class="w-full h-full object-cover"
           />
         </div>
-        <div class="flex flex-col">
-          <h3 class="font-editorial text-xl sm:text-2xl text-neutral-dark font-medium leading-tight">
-            {{ therapist().name }}
-          </h3>
-          <span class="text-xs sm:text-sm text-secondary font-semibold">
-            {{ therapist().role }}
-          </span>
-          <span class="text-xs text-neutral-muted pt-0.5">
-            {{ therapist().subtitle }}
-          </span>
-        </div>
-        <div class="ml-auto">
-          <a
-            [href]="therapist().instagram"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary text-white text-xs font-semibold shadow-xs hover:bg-primary-hover transition-all active:scale-[0.98]"
-          >
-            <span class="material-symbols-outlined text-[16px]">photo_camera</span> 
-            <span> Instagram</span>
-          </a>
+        <div class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <div class="flex min-w-0 flex-col">
+            <h3 class="font-editorial text-xl sm:text-2xl text-neutral-dark font-medium leading-tight">
+              {{ therapist().name }}
+            </h3>
+            <span class="text-xs sm:text-sm text-secondary font-semibold text-pretty">
+              {{ therapist().role }}
+            </span>
+            <span class="text-xs text-neutral-muted pt-0.5">
+              {{ therapist().subtitle }}
+            </span>
+          </div>
+          <div class="shrink-0 sm:ml-auto">
+            <a
+              [href]="therapist().instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-full bg-primary text-white text-xs font-semibold shadow-xs hover:bg-primary-hover transition-all active:scale-[0.98]"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+              <span>Instagram</span>
+            </a>
+          </div>
         </div>
       </div>
 
