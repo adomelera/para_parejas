@@ -1,8 +1,8 @@
 # Plan de tráfico, SEO y captación
 
 **Web:** https://tantraparaparejas.com  
-**Fecha:** 30 de noviembre de 2026  
-**Alcance:** posicionamiento orgánico local, ficha de Google, contenidos y primer piloto de Google Ads para talleres de parejas y terapia online.
+**Fecha:** 1 de diciembre de 2026  
+**Alcance:** posicionamiento orgánico local, ficha de Google, contenidos enfocados en pareja y primer piloto de Google Ads para talleres de parejas y terapia de vínculo.
 
 ---
 
@@ -14,13 +14,15 @@
 | Canonical, Open Graph y Twitter Card por ruta | `src/app/services/seo.service.ts` | Consolida la URL correcta y mejora cómo se comparte en WhatsApp, Instagram y LinkedIn. |
 | Datos estructurados de negocio, persona y web | `src/index.html` | Ayuda a Google a entender quién eres, dónde atiendes, qué vendes y a qué precio. |
 | Datos estructurados de talleres, sesiones y FAQ | `src/app/data/seo-data.ts` | Genera resultados enriquecidos para las próximas fechas y los servicios. |
-| `robots.txt` y `sitemap.xml` | `public/` | Permiten rastrear e indexar las cinco páginas sin adivinar la estructura. |
+| `robots.txt` y `sitemap.xml` | `public/` | Permiten rastrear e indexar las páginas sin adivinar la estructura. |
 | URLs sin barra final | `wrangler.jsonc` | Evita el 307 de Cloudflare y hace que canonical, sitemap y enlaces coincidan. |
 | H1 con «Barcelona» y jerarquía corregida | `src/app/views/` | Refuerza la intención local y elimina saltos de encabezado. |
 | Imágenes con dimensiones, `lazy` y prioridad del hero | `src/app/views/`, `src/app/components/` | Reduce el desplazamiento de contenido (CLS) y acelera la primera imagen. |
 | Una sola petición de fuentes | `src/index.html` | Menos conexiones antes de pintar el texto. |
+| Aviso legal, privacidad y cookies | `src/app/data/legal-data.ts` | Obligatorias para el formulario y para que Google Ads apruebe la cuenta. Publicadas en `55e8077`. |
+| Rastreadores de IA explícitos | `public/robots.txt` | Deja por escrito que OpenAI, Perplexity y Claude pueden entrar. Publicado en `beecc74`. |
 
-Estos cambios están en local y **se publican al hacer push a `main`** (el workflow de GitHub Actions despliega en Cloudflare). Después del despliegue hay que comprobar:
+Todo está desplegado en `main` (último despliegue: `beecc74`). Conviene comprobar periódicamente:
 
 - `https://tantraparaparejas.com/sitemap.xml` devuelve 200.
 - `https://tantraparaparejas.com/talleres` devuelve 200 (sin barra final).
@@ -32,35 +34,34 @@ Estos cambios están en local y **se publican al hacer push a `main`** (el workf
 
 **Fortalezas**
 
-- Oferta concreta, con precio, ubicación y fechas: eso convierte mejor que una web genérica de «terapias».
+- Oferta concreta, con precio, ubicación y fechas: taller mensual para parejas (40 € por pareja, 2 horas, 3.er miércoles de mes de 19:00 a 21:00 de octubre a junio en Casa Lazar junto a Bogatell, máx. 8 parejas) y sesiones privadas de pareja (90 € / 90 min o pack de 6 por 480 €).
 - Cinco páginas rápidas, prerenderizadas y con contenido propio.
-- Un ángulo diferencial claro: somático, sin dogmas, LGTBIQ+ afirmativo y con consentimiento explícito.
-- Ya existe una marca personal (Ado Melera) y un canal directo por WhatsApp.
+- Ángulo diferencial claro: somático, sobrio, sin dogmas, LGTBIQ+ afirmativo y con consentimiento explícito.
+- Marca personal (Ado Melera) y canal directo por WhatsApp y formulario.
 
 **Debilidades actuales**
 
-- Solo cinco URLs indexables y ningún contenido informacional: es difícil captar búsquedas que no sean de marca o de cola muy corta.
-- Falta la ficha de Google Business Profile: sin ella es muy difícil aparecer en el pack local de «tantra Barcelona». Search Console, Bing y GA4 ya están configurados (ver §4.0).
-- Las páginas legales están escritas (aviso legal, privacidad y cookies) y pendientes de publicar. Además de ser obligatorias para formularios y campañas, Google Ads las revisa.
-- Las fotos están a 512 px de ancho y se muestran a 672 px: en pantallas retina se ven blandas. Conviene reexportarlas a 1200-1600 px y en WebP/AVIF.
-- No hay pruebas sociales visibles (reseñas, testimonios con permiso, número de parejas acompañadas).
+- Solo cinco URLs indexables y ningún contenido informacional publicado todavía: es difícil captar búsquedas de descubrimiento de parejas.
+- **Sesgo de las reseñas actuales:** la ficha de Google acumula 20 reseñas con 5,0, pero **todas corresponden a masajes individuales**, por lo que no sirven como prueba social para talleres de parejas ni terapia de vínculo. Conseguir reseñas específicas de parejas es prioridad inmediata.
+- Las fotos están a 512 px de ancho y se muestran a 672 px: en pantallas retina se ven blandas. Conviene reexportarlas a 1200-1600 px y en WebP/AVIF, y hacer fotos reales del espacio en horizontal para la ficha de Google.
+- No hay prueba social específica de parejas visible en la web.
 
 **Sobre «salir primero»**
 
-Nadie puede garantizar el primer puesto. En una búsqueda local como «tantra para parejas Barcelona» influyen la ficha de Google, la proximidad, las reseñas, la antigüedad del dominio y los enlaces. Con una web nueva, el camino realista es:
+En búsquedas locales como «tantra para parejas Barcelona» influyen la ficha de Google, la proximidad, las reseñas relevantes por servicio, la antigüedad del dominio y los enlaces. El camino realista es:
 
-1. Aparecer en el pack local de Google (ficha + reseñas).
-2. Posicionar las páginas de servicio para cola larga («taller de tantra para parejas en Barcelona»).
-3. Ganar autoridad con contenido y menciones locales.
-4. Usar Ads para comprar las búsquedas transaccionales mientras el SEO madura.
+1. Posicionar la ficha de Google y acumular reseñas reales de talleres y sesiones de pareja.
+2. Posicionar las páginas de servicio para cola larga («taller de tantra para parejas en Barcelona», «terapia de vínculo pareja»).
+3. Captar demanda informacional con los seis artículos enfocados en pareja.
+4. Usar Google Ads para búsquedas transaccionales mientras el SEO madura.
 
 ---
 
 ## 3. Mapa de palabras clave
 
-No invento volúmenes: valídalos en Google Keyword Planner (gratis al crear la cuenta de Ads) y, sobre todo, en la pestaña «Rendimiento» de Search Console cuando haya datos.
+Valida volúmenes en Google Keyword Planner y en la pestaña «Rendimiento» de Search Console.
 
-### Intención transaccional (dinero)
+### Intención transaccional (conversión directa)
 
 | Búsqueda | Página que debe posicionar | Prioridad |
 |---|---|---|
@@ -68,288 +69,190 @@ No invento volúmenes: valídalos en Google Keyword Planner (gratis al crear la 
 | clases de tantra para parejas Barcelona | `/talleres` | Alta |
 | taller para parejas Barcelona | `/talleres` | Alta |
 | terapia de pareja Barcelona | `/sesiones` | Alta |
-| terapia de pareja online | `/sesiones` | Alta |
 | terapia de vínculo pareja | `/sesiones` | Media |
-| masaje tántrico Barcelona | `/sesiones` | Media (sensible en Ads) |
-| terapeuta corporal Barcelona | `/espacio` y `/sesiones` | Media |
 | tantra para parejas Barcelona | `/` | Alta |
+| masaje tántrico Barcelona | `/sesiones` | Baja / secundaria (sensible en Ads) |
 
-### Intención informacional (autoridad y cola larga)
+### Intención informacional (autoridad y captación de parejas)
 
-| Búsqueda | Artículo propuesto |
+| Búsqueda | Artículo asignado |
 |---|---|
 | qué es el tantra para parejas | «Tantra para parejas: qué es y qué no es» |
-| ejercicios de conexión para parejas | «7 ejercicios de conexión para hacer en casa» |
-| deseo sexual bajo en la pareja | «Cuando el deseo baja: claves somáticas sin presión» |
-| terapia de pareja online cómo funciona | «Terapia de pareja online: cómo funciona y cuándo tiene sentido» |
-| qué llevar a un taller de tantra | «Qué esperar de una clase de tantra para parejas» |
-| masaje tántrico qué es | «Masaje tántrico somático: qué es y qué no es» |
+| ejercicios de conexión para parejas | «Siete ejercicios de conexión para parejas, en casa y sin preparar nada» |
+| terapia de pareja online / cómo funciona terapia de pareja online | «Terapia de pareja online: cómo funciona y cuándo tiene sentido» |
+| deseo sexual bajo en la pareja | «Cuando el deseo baja en la pareja: qué mirar sin entrar en pánico» |
+| clase de tantra para parejas Barcelona / qué llevar | «Qué esperar de una clase de tantra para parejas en Barcelona» |
+| masaje tántrico somático qué es | «Masaje tántrico somático: qué es, cómo lo entiendo y qué aporta también en pareja» |
 
-Regla: **una intención, una URL**. Si dos páginas compiten por la misma búsqueda, se canibalizan y ninguna sube.
+Regla: **una intención, una URL**. El artículo 3 ataca específicamente el formato *online* y cuándo tiene sentido, dejando «terapia de pareja Barcelona» para `/sesiones`.
 
 ---
 
 ## 4. Herramientas de webmaster: configuración
 
-### 4.0 Estado a 30 de noviembre de 2026
+### 4.0 Estado a 1 de diciembre de 2026
 
 | Herramienta | Estado |
 |---|---|
-| Search Console | Dominio `tantraparaparejas.com` verificado por DNS. Sitemap enviado y en estado «Correcto» con 5 URLs. El dominio conserva historial del sitio anterior (24 clics, 4 páginas indexadas); los avisos de «no indexadas» son redirecciones `www`/`http`/barra final y 404 antiguas. |
-| Bing Webmaster | Sitio importado desde Search Console y sitemap `sitemap.xml` enviado (en proceso de rastreo). |
-| GA4 | Propiedad «Tantra para Parejas» (566284637), flujo web https://tantraparaparejas.com, medición `G-3GKN6PCWZP`, conservación de datos a 14 meses y vinculada a Search Console. Banner de consentimiento: la etiqueta no se carga hasta aceptar. |
-| GA4 antigua | Propiedad 457216840 conservada como histórico: acumula unos 1.800 usuarios de los últimos 12 meses, así que no se borró. Su flujo ya no recibe datos nuevos y se le retiró la vinculación con Search Console para poder crearla en la propiedad activa. |
-| Legal | `/aviso-legal`, `/privacidad` y `/cookies` con NIF, domicilio y proveedores. Compiladas en local; **pendiente de publicar** con commit y push a `main`. |
-| Ficha de Google Business | Sin crear: requiere datos privados y verificación por vídeo o teléfono. |
-| Google Ads | Pendiente de abrir cuenta y validar el saldo gratuito. |
+| Search Console | Dominio `tantraparaparejas.com` verificado por DNS. Sitemap enviado y en estado «Correcto». |
+| Bing Webmaster | Sitio importado desde Search Console y sitemap `sitemap.xml` enviado. |
+| GA4 | Propiedad «Tantra para Parejas» (566284637), flujo web https://tantraparaparejas.com, medición `G-3GKN6PCWZP`, vinculada a Search Console. Banner de consentimiento activo. |
+| GA4 antigua | Propiedad 457216840 conservada como histórico (~1.800 usuarios en 12 meses), desvinculada de Search Console. |
+| Legal | `/aviso-legal`, `/privacidad` y `/cookies` publicadas y comprobadas en producción (`55e8077`). |
+| Ficha de Google Business | «Ado Melera», reclamada y verificada. 20 reseñas con 5,0 (de masajes). Masajista (principal) + Centro de coaching (adicional), 9 servicios con precio y descripción actualizada. |
+| Google Ads | Pendiente de activar reclamando el crédito de 400 € desde la ficha. |
 
-### 4.1 Google Search Console (prioridad máxima)
+### 4.1 Google Search Console y Bing Webmaster
 
-1. Entra en https://search.google.com/search-console con la cuenta de Google de la web.
-2. Añade una propiedad de tipo **Dominio** (`tantraparaparejas.com`). Verifica con un registro TXT en Cloudflare DNS (el dominio ya está en Cloudflare).
-3. En «Sitemaps», envía `https://tantraparaparejas.com/sitemap.xml`.
-4. Usa «Inspección de URLs» para pedir indexación de las cinco páginas, una a una.
-5. Revisa cada semana: «Rendimiento» (consultas, clics, posición), «Indexación», «Experiencia» y «Mejoras».
-6. Activa las alertas por correo.
+- Revisar cada semana en Search Console: «Rendimiento» (consultas, clics, posición), «Indexación» y «Experiencia».
+- Cada vez que se publique un artículo nuevo en `/articulos/<slug>`, pedir indexación manual en Search Console y verificar su inclusión en `sitemap.xml`.
+- Mantener Bing Webmaster al día para alimentar Copilot y búsquedas asistidas.
 
-No hace falta pegar un archivo de verificación en el proyecto: la verificación por DNS es más limpia y cubre todos los subdominios.
+### 4.2 Perfil de empresa de Google (Google Business Profile)
 
-### 4.2 Bing Webmaster Tools
+**Categorías**
 
-1. Entra en https://www.bing.com/webmasters.
-2. Importa el sitio directamente desde Search Console.
-3. Envía el sitemap si no se importa solo.
+- **Masajista** como principal (sostiene el historial actual de la ficha).
+- **Centro de coaching** como adicional (permite posicionar servicios de pareja y coaching relacional sin invadir categorías clínicas reguladas como Psicoterapeuta o Terapeuta Gestalt).
 
-Bing alimenta también parte de las respuestas de asistentes con búsqueda web, así que no es un canal residual.
+**Servicios con precio**
 
-### 4.3 Perfil de empresa de Google (Google Business Profile)
+- Centro de coaching: Taller de tantra para parejas, 2 h (40 € por pareja), Terapia de vínculo para parejas, 90 min (90 €), Sesión individual de reconexión, 60 min (60 €).
+- Masajista: Masaje Tántrico Somático (90 €) y demás sesiones corporales.
 
-Es la palanca más rápida para «tantra Barcelona» y «terapia de pareja Barcelona».
+**Fotos**
 
-- Crea la ficha como **negocio de área de servicio** si atiendes en Casa Lazar y en Molins de Rei sin local propio abierto al público: oculta la dirección y define Barcelona + Molins de Rei como áreas.
-- Categoría principal: «Terapeuta» o «Centro de bienestar». Categorías secundarias: «Servicio de masajes», «Centro de yoga» solo si encaja de verdad.
-- Si prefieres mostrar Casa Lazar, solo es válido si es un local al que los clientes acuden y hay alguien atendiendo en horario. No uses una dirección virtual ni la vivienda privada.
-- Servicios con precio: clase de parejas 40 €, terapia de vínculo 90 €, sesión individual 60 €, masaje 90 €.
-- Sube 10-15 fotos reales del espacio, del material y de la sala (sin desnudos ni imágenes explícitas, que además incumplen las políticas).
-- Publica una novedad al mes (próxima fecha del taller, plazas libres, artículo nuevo).
-- Reseñas: pídelas después de cada sesión, sin incentivos. Responde a todas. Diez reseñas recientes valen más que cualquier truco de keywords.
-- Rellena preguntas y respuestas frecuentes.
+- Las ilustraciones vectoriales solo deben usarse como portada y logotipo.
+- Subir 8-10 fotos reales del espacio en horizontal y alta resolución (sala de 80 m² en Casa Lazar, terraza, esterillas, material, sin rostros de clientes).
 
-### 4.4 Analítica y medición
+**Publicación mensual y Q&A**
 
-Antes de gastar en Ads:
+- Publicar una novedad al mes enlazando a `/talleres` con la fecha de la próxima clase.
+- Sembrar en «Preguntas y respuestas» las dudas clave de parejas (sin desnudez, sin intercambio, ropa cómoda, no hace falta experiencia).
 
-- **GA4** con banner de consentimiento (RGPD/LSSI) y eventos: `click_whatsapp` y `generate_lead` (envío del formulario). Marca ambos como eventos clave en Administrar → Eventos cuando aparezcan los primeros datos.
-- **Google Ads**: importar esos eventos como conversiones (WhatsApp = microconversión, formulario = conversión principal).
-- **Microsoft Clarity** (gratis): mapas de calor y grabaciones anonimizadas para ver dónde se pierde la gente en el formulario.
+### 4.3 Analítica y medición
 
-Sin esto, el saldo de Ads se gasta sin saber qué anuncio trae parejas reales.
+Antes de invertir en Ads:
 
-### 4.5 Menciones locales
+- Confirmar en **GA4** los eventos `click_whatsapp` y `generate_lead` (envío del formulario) y marcarlos como eventos clave.
+- Importar ambos eventos a **Google Ads** (`click_whatsapp` como microconversión y `generate_lead` como conversión principal).
+- Activar **Microsoft Clarity** (gratis) para detectar fricciones en las páginas `/talleres`, `/sesiones` y `/reservar`.
 
-- Instagram ya existe: enlaza siempre a la web en la bio y en las historias.
-- Directorios de bienestar y terapia de Barcelona, espacios de Poblenou y agendas culturales del barrio.
-- Colaboraciones con espacios que compartan público (yoga, doulas, sexología clínica, escuelas de padres) a cambio de talleres o contenido, no de enlaces pagados.
-- Evita comprar enlaces y listados masivos: en este nicho se detectan rápido.
+### 4.4 Protocolo de reseñas por servicio (prioridad: parejas)
+
+Como las 20 reseñas actuales son de masajes, el objetivo de los próximos meses es **construir un bloque de reseñas específicas de talleres de parejas y terapia de vínculo**.
+
+Reglas:
+
+- Sin incentivos, descuentos ni sorteos.
+- Sin filtrar solo a clientes satisfechos y sin dictar textos.
+- Pedirla por WhatsApp a las 24-48 horas, nombrando explícitamente el taller o la sesión de pareja para que el texto de la reseña ayude a diferenciarlo de los masajes.
+- Responder siempre a cada reseña mencionando el servicio («taller de parejas en Barcelona» o «sesión de vínculo»).
+
+Plantillas:
+
+**Taller de tantra para parejas**
+> Hola [nombre], qué gusto compartir el taller del [día] con vosotros. Como la mayoría de reseñas que tengo son de masajes, si os apetece dejar unas líneas contando cómo vivisteis el taller de parejas ayuda muchísimo a que otras parejas se animen: [enlace]. Gracias de verdad.
+
+**Terapia de vínculo / sesión de pareja**
+> Hola [nombre], gracias por la sesión de pareja del [día]. Si te apetece, una reseña breve contando cómo fue el acompañamiento ayuda a que otras parejas conozcan este espacio. A tu ritmo: [enlace].
 
 ---
 
-## 5. Contenido: el motor a medio plazo
+## 5. Contenido: los seis artículos enfocados en pareja
 
-Sin contenido, la web solo puede competir por búsquedas de marca. Plan de seis artículos, dos al mes:
+Los seis borradores están revisados y listos en `content/articulos/` (detalles en [plan-editorial-articulos.md](plan-editorial-articulos.md)):
 
-1. **Tantra para parejas: qué es y qué no es**  
-   Desmonta el cliché, explica el enfoque somático y enlaza a `/talleres`.
-2. **7 ejercicios de conexión para hacer en casa**  
-   Reutiliza y amplía los micro-rituales que ya están en la home. Enlaza a `/reservar`.
-3. **Terapia de pareja online: cómo funciona y cuándo tiene sentido**  
-   Explica el encuadre, los límites (no sustituye a psicoterapia clínica) y el precio. Enlaza a `/sesiones`.
-4. **Cuando el deseo baja en la pareja**  
-   Sin promesas terapéuticas ni diagnósticos. Habla de estrés, crianza, rutina y regulación.
-5. **Qué esperar de una clase de tantra para parejas**  
-   Resuelve miedos reales: desnudez, intercambio, si se puede ir sin experiencia. Enlaza a `/talleres`.
-6. **Masaje tántrico somático: qué es y qué no es**  
-   Muy importante para diferenciarte de servicios sexuales y para que el tráfico de Ads sea el correcto.
-
-Cada artículo:
-
-- 900-1.400 palabras, con H2 claros y un párrafo de respuesta directa al principio.
-- Firma de autora y breve nota de credenciales (E-E-A-T).
-- 2-3 fotos propias con `alt` descriptivo.
-- Enlaces internos a la página de servicio y a `/reservar`.
-- Datos estructurados `Article` (se añaden cuando exista la ruta del blog).
-- Sin lenguaje explícito ni promesas de curación.
-
-También hacen falta, antes de anunciar: **aviso legal, política de privacidad y política de cookies**. El formulario ya recoge nombre, email y teléfono; eso exige informar de responsable, finalidad y derechos.
+1. **Tantra para parejas: qué es y qué no es** — enfoque conceptual y relacional, con puente hacia `/talleres` y `/sesiones`.
+2. **Siete ejercicios de conexión para parejas, en casa y sin preparar nada** — prácticas cotidianas de 4 a 15 minutos con guía de uso y enlace a talleres y sesiones.
+3. **Terapia de pareja online: cómo funciona y cuándo tiene sentido** — encuadre claro, límites éticos, precios (90 € / 480 € pack) y consulta previa sin compromiso.
+4. **Cuando el deseo baja en la pareja: qué mirar sin entrar en pánico** — factores cotidianos, dinámicas de pareja y pautas sin presión.
+5. **Qué esperar de una clase de tantra para parejas en Barcelona** — guía práctica de la clase mensual en Casa Lazar (40 €/pareja, 2 h, máx. 8 parejas) orientada a llenar plazas.
+6. **Masaje tántrico somático: qué es, cómo lo entiendo y qué aporta también en pareja** — claridad sobre el masaje individual (90 min, 90 €, sin finalidad sexual ni masaje genital) y cómo trasladar el tacto lento sin demanda a la pareja.
 
 ---
 
 ## 6. Google Ads con el saldo gratuito
 
-### 6.1 Aviso de política, antes de invertir
+### 6.1 Aviso de política
 
-Google restringe la publicidad de contenido sexual y de servicios sexuales. El tantra y el masaje tántrico no están prohibidos como concepto, pero muchas cuentas reciben limitaciones por palabras o creatividades que Google interpreta como sugerentes. Para reducir riesgo:
+Google restringe términos y creatividades sugerentes o sexuales. Para proteger la cuenta:
 
-- Anuncia **talleres para parejas**, **terapia de pareja** y **bienestar**, no «masaje erótico» ni términos explícitos.
-- Nada de desnudos ni imágenes sugerentes en anuncios ni en la landing.
-- No prometas curas ni resultados terapéuticos.
-- Ten visibles contacto, precios, aviso legal y privacidad.
-- Empieza con las palabras «terapia de pareja» y «talleres para parejas»; deja «masaje tántrico» para una campaña aparte y con presupuesto pequeño, porque es la que más riesgo tiene de desaprobación.
+- Centrar las campañas iniciales exclusivamente en **talleres para parejas** y **terapia de pareja / vínculo**.
+- Excluir «masaje tántrico» de las campañas de lanzamiento.
+- Mantener visibles precios, contacto, aviso legal y política de privacidad.
 
-Si Google rechaza la cuenta, el plan B es ficha de Google, SEO, Instagram y colaboraciones. Meta también restringe contenido sexual, así que no es un refugio automático.
-
-### 6.2 Cómo funciona el saldo gratuito
-
-El importe y las condiciones aparecen dentro de la cuenta nueva. Lo habitual:
-
-- Se aplica **después** de gastar una cantidad mínima dentro de un plazo.
-- No es dinero retirable ni se puede usar antes del gasto.
-- Caduca si no se cumple la condición.
-
-Antes de activar campañas, confirma en la cuenta el importe exacto, el gasto mínimo y la fecha límite. No planifiques ingresos contando con el crédito.
-
-### 6.3 Estructura de cuenta recomendada
+### 6.2 Estructura recomendada
 
 **Campaña 1 — Talleres presenciales Barcelona**  
-Red: solo Search. Ubicación: Barcelona + 30 km. Idioma: español. Presupuesto: 6-10 €/día.  
-Landing: `/talleres`.
+Red: Search. Ubicación: Barcelona + 30 km. Presupuesto: 6-10 €/día. Landing: `/talleres`.
 
 - `[taller tantra parejas barcelona]`
 - `"talleres para parejas barcelona"`
 - `"clases para parejas barcelona"`
 - `"taller de parejas barcelona"`
-- `[taller tantra barcelona]`
 
-**Campaña 2 — Terapia de pareja online**  
-Red: solo Search. Ubicación: España. Idioma: español. Presupuesto: 6-10 €/día.  
-Landing: `/sesiones`.
+**Campaña 2 — Terapia de pareja online y vínculo**  
+Red: Search. Ubicación: España (y foco Barcelona). Presupuesto: 6-10 €/día. Landing: `/sesiones`.
 
 - `[terapia de pareja online]`
 - `"terapia de pareja barcelona"`
 - `"terapia de vinculo pareja"`
-- `"ayuda para parejas"` (solo si el anuncio aclara el enfoque)
 
 **Campaña 3 — Marca**  
-Presupuesto: 1 €/día.  
-`[tantra para parejas barcelona]`, `[ado melera]`, `[tantra para parejas]`.
+Presupuesto: 1 €/día. `[tantra para parejas barcelona]`, `[ado melera]`, `[tantra para parejas]`.
 
-**Negativas desde el primer día:** gratis, gratuito, curso, formación, certificado, profesor, pdf, libro, descargar, vídeo, youtube, opiniones, empleo, trabajo, prácticas, swinger, orgía, intercambio de parejas, escorts, prostitución, masaje erótico, relax, tantra para principiantes (si no encaja con la oferta), cerca de mí (hasta comprobar intención).
+**Negativas desde el día uno:** gratis, gratuito, curso, formación, certificado, profesor, pdf, libro, descargar, vídeo, youtube, opiniones, empleo, trabajo, swinger, orgía, intercambio de parejas, escorts, prostitución, masaje erótico, relax.
 
-**Anuncios:** tres anuncios responsivos por grupo, con estos ángulos:
+### 6.3 Presupuesto y criterio de decisión
 
-- «Clases de parejas en Barcelona. 2 horas, grupo reducido, 40 € por pareja. Sin desnudez.»
-- «Terapia de pareja online. Espacio somático y confidencial. Primera conversación sin coste.»
-- «Casa Lazar, Poblenou. Metro Bogatell. Plazas limitadas cada mes.»
-
-Usa extensiones de enlace (Talleres, Sesiones, Espacio, Reservar), frases destacadas («Sin dogmas», «LGTBIQ+ afirmativo», «Plazas limitadas») y extensión de llamada.
-
-### 6.4 Presupuesto de arranque
-
-- 30-45 días de prueba.
-- 15-20 €/día total, repartidos entre talleres y terapia online.
-- Con 450-600 € de gasto se obtienen datos suficientes para decidir qué campaña sigue.
-- Empieza con «Maximizar clics»; cambia a «Maximizar conversiones» cuando haya al menos 15-30 conversiones registradas.
-- Revisa la búsqueda real cada 3 días y añade negativas.
-
-**Métrica de decisión:** coste por conversación iniciada (WhatsApp o formulario), no clics ni impresiones. Si una campaña pasa de 25-30 € por conversación sin cerrar reservas, se pausa.
-
-### 6.5 Errores que hay que evitar
-
-- Enviar todo el tráfico a la home: la landing debe coincidir con lo que promete el anuncio.
-- Anunciar «masaje tántrico» como primer experimento.
-- Dejar la campaña en automático sin negativas.
-- Contar el saldo gratuito como presupuesto disponible desde el día uno.
-- Medir solo visitas: sin eventos de WhatsApp/formulario no hay embudo.
+- 30-45 días de prueba a 15-20 €/día total (450-600 €), reclamando previamente el crédito promocional desde la ficha de Google.
+- Revisar términos de búsqueda cada 3 días y añadir negativas.
+- **Métrica clave:** coste por conversación iniciada (WhatsApp o formulario). Si una campaña supera los 25-30 € por conversación sin generar reservas, se ajusta o se pausa.
 
 ---
 
 ## 7. Hoja de ruta
 
+**Hecho**
+
+- Desplegar estructura SEO, canonical, sitemap, `robots.txt` con rastreadores de IA y páginas legales.
+- Verificar Search Console y Bing Webmaster; configurar GA4 con consentimiento.
+- Actualizar categorías, descripción y servicios con precio en Google Business Profile.
+- Redactar y revisar los seis artículos enfocados en pareja.
+
 **Primeros 30 días**
 
-- Desplegar los cambios de esta semana y comprobar sitemap, canonical y URLs.
-- Verificar Search Console y Bing; enviar sitemap.
-- Crear o reclamar la ficha de Google Business Profile.
-- Instalar GA4 + banner de consentimiento y eventos de conversión.
-- Publicar aviso legal, privacidad y cookies.
-- Escribir los dos primeros artículos.
-- Pedir reseñas a las parejas de los últimos talleres.
-- Abrir Ads con 15 €/día y seguimiento cada 3 días.
+- Construir las rutas `/articulos` y `/articulos/<slug>` en Angular y publicar el Artículo 1.
+- Hacer fotos horizontales en alta resolución del espacio (Casa Lazar / materiales) para la web y la ficha de Google.
+- Pedir reseñas específicas de pareja tras la clase mensual de diciembre usando la plantilla de §4.4.
+- Reclamar el crédito de 400 € de Google Ads, verificar eventos en GA4 y lanzar las campañas de talleres y terapia de pareja.
 
 **Días 31-90**
 
-- Dos artículos más y enlaces internos desde todos ellos.
-- Revisar en Search Console qué consultas aparecen y ajustar títulos.
-- Optimizar la ficha con fotos nuevas y una publicación mensual.
-- Decidir con datos: mantener, reasignar o pausar cada campaña.
-- Reexportar fotos a mayor resolución y WebP.
-- Revisar Core Web Vitals con datos reales.
+- Publicar los artículos 2, 3, 4 y 5 cada dos semanas en jueves, solicitando indexación en Search Console.
+- Añadir en la web un bloque de testimonios reales de parejas conforme lleguen las nuevas reseñas.
+- Optimizar campañas de Ads según coste por conversación y consultas reales.
+- Reexportar todas las imágenes de la web a 1200-1600 px en WebP/AVIF.
 
 **Días 91-180**
 
-- Ampliar a una página por servicio si hay demanda suficiente (`/talleres` y `/sesiones` ya cubren las principales).
-- Probar una colaboración local y medir el tráfico con UTM.
-- Valorar una segunda campaña de Ads solo si la primera es rentable.
+- Publicar el Artículo 6 y revisar en Search Console qué consultas posicionan mejor para afinar títulos.
+- Explorar colaboraciones locales en Barcelona (espacios de bienestar, yoga, crianza, sexología) con tráfico medido por UTM.
 
 ---
 
 ## 8. Qué necesito de ti
 
-1. **Documento de tono y plantilla de estilo.** Con ellos escribo los artículos y los anuncios sin que suenen a plantilla genérica.
-2. Confirmación de que `tantraparaparejas.com` es el dominio definitivo y de que tienes acceso al DNS de Cloudflare.
-3. Acceso o permiso para crear la ficha de Google Business Profile.
-4. Datos legales: titular, NIF, dirección fiscal y texto de privacidad que quieras usar.
-5. Fotos originales en alta resolución del espacio y del taller.
+1. **Aprobación final** de los seis artículos revisados.
+2. **Fotos del espacio en horizontal y alta resolución** (Casa Lazar, sala, terraza, materiales, sin rostros de clientes).
+3. **Reclamar el crédito de 400 €** desde la ficha de Google Business Profile antes de activar Ads.
+4. **Aplicar el protocolo de reseñas de pareja** tras cada taller y sesión privada a partir de diciembre.
 
 ---
 
-## 9. Cómo sabremos si funciona
+## 9. Visibilidad en herramientas de IA (GEO)
 
-Revisión mensual, una sola hoja:
-
-- Impresiones y clics orgánicos; consultas nuevas en Search Console.
-- Posición media de las 10 búsquedas objetivo.
-- Visitas a `/talleres` y `/sesiones`.
-- Clics en WhatsApp y envíos de formulario.
-- Coste por conversación en Ads.
-- Reseñas nuevas y valoración media.
-- Plazas vendidas por taller y sesiones cerradas.
-
-El objetivo del primer trimestre no es «ser el primero», sino **pasar de depender de Instagram a tener un flujo predecible**: ficha de Google + dos artículos + campaña de Ads medida.
-
----
-
-## 10. Visibilidad en herramientas de IA (GEO)
-
-Lo que decide que ChatGPT, Perplexity, Claude o Copilot te citen es, casi siempre, **acceso + indexación + contenido extraíble**. No existe un truco de marcado.
-
-### 10.1 Quién tiene que poder entrar
-
-| Rastreador | Para qué sirve | Si se bloquea |
-|---|---|---|
-| `OAI-SearchBot` | Resultados de búsqueda de ChatGPT | **No apareces** en las respuestas de ChatGPT (sí como enlace de navegación) |
-| `PerplexityBot` | Resultados de Perplexity | **No apareces** en Perplexity |
-| `Claude-SearchBot` / `Claude-User` | Búsqueda y lectura puntual de Claude | Se reduce la visibilidad |
-| `Googlebot` | Índice de Google, incluidas AI Overviews y AI Mode | Fuera de Google y de sus respuestas generativas |
-| `Bingbot` | Índice de Bing, que alimenta Copilot | Fuera de Bing y de Copilot |
-| `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended` | Solo entrenamiento | No afecta a la citación |
-
-Comprobado el 30 de noviembre de 2026: `tantraparaparejas.com` y `adomelera.com` devuelven 200 a `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot` y `bingbot`. En tantra, además, el `robots.txt` los deja explícitos para que no caigan por una regla general futura.
-
-### 10.2 Lo que no sirve
-
-- **`llms.txt`**: ninguna de las cinco grandes lo usa. Google lo dice sin rodeos: no necesita archivos especiales y no los tiene en cuenta. Publicarlo no ayuda ni perjudica; no es una palanca.
-- **Marcado especial para IA**: Google tampoco pide schema adicional. Los datos estructurados siguen valiendo para resultados enriquecidos, no como llave de citación.
-- **Bloquear a los bots de entrenamiento**: no cambia nada de cara a aparecer en respuestas; son decisiones de permisos, no de visibilidad.
-
-### 10.3 Lo que sí mueve la aguja
-
-1. **Ser fuente primaria de tus propios datos**: precios, fechas de taller, dirección, duración. Eso es lo que una IA cita y lo que nadie más puede aportar.
-2. **Evidencia extraíble en cada sección**: una definición, una cifra, una comparación o unos pasos. Los estudios de citas encuentran que la prosa genérica no se absorbe; los datos concretos sí.
-3. **Fecha de actualización y autoría con credenciales** visibles en las páginas de servicio.
-4. **Canal Bing al día** (sitemap, IndexNow): es el índice del que bebe Copilot y el único que ofrece un informe de citas, «AI Performance» en Bing Webmaster Tools.
-5. **Menciones en terceros** que las IAs recuperan: directorios, prensa local, colaboraciones. Sin comprar enlaces.
-
-### 10.4 Decisiones pendientes en adomelera.com
-
-Su `robots.txt` bloquea una lista larga de bots de IA. Entre ellos hay rastreadores de respuesta, no solo de entrenamiento: `Aranet-SearchBot`, `iAskBot`, `iaskspider`, `grok-agent`, `GrokBot` y `xAI-Grok`. Los tres grandes de búsqueda con IA (OpenAI, Perplexity, Claude) sí pasan, así que no urge; pero si quieres aparecer también en Grok y en buscadores con IA menores, esas líneas hay que quitarlas. Ese archivo parece generado desde Cloudflare (lleva el comentario `# Level: low`), así que el cambio se hace en el panel de Cloudflare, no en el repositorio de esta web.
+- Mantener abiertos en `public/robots.txt` los rastreadores de búsqueda (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `Googlebot`, `Bingbot`).
+- Mantener visibles y actualizados los datos verificables (precios, duración, dirección en Casa Lazar, fechas de talleres, autoría de Ado Melera) y el párrafo de respuesta directa al inicio de cada artículo.
+- Revisar en Bing Webmaster Tools el informe «AI Performance» para seguir las citaciones en respuestas generativas.
