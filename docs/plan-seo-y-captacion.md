@@ -101,7 +101,7 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 | Legal | `/aviso-legal`, `/privacidad` y `/cookies` publicadas y comprobadas en producción (`55e8077`). |
 | Ficha de Google Business | «Ado Melera», reclamada y verificada. 20 reseñas con 5,0 (de masajes). Masajista (principal) + Centro de coaching (adicional), 9 servicios con precio y descripción actualizada. |
 | Enlace de servicios de la ficha | Añadido el 1 dic 2026: apunta a `/talleres`, para que la ficha muestre las fechas de la clase mensual. Pendiente de revisión por Google (hasta 10 minutos). |
-| Primera novedad en la ficha | Publicada el 1 dic 2026 sobre la clase del 16 de diciembre, con botón «Reservar» a `/talleres`. Es la primera publicación del perfil; conviene mantener una al mes. |
+| Calendario de eventos en la ficha | Las siete clases del ciclo publicadas como evento, no como novedad: Google las retira solo al pasar la fecha. La del 16 dic 2026 está visible y las del 20 ene, 17 feb, 17 mar, 21 abr, 19 may y 16 jun quedan programadas dos semanas antes de cada clase. Todas con botón «Reservar» a `/talleres`. |
 | Enlace corto de reseñas | `https://g.page/r/Cd97zZ-aVOI3EBM/review`. Es el que conviene enviar por WhatsApp tras cada taller o sesión de pareja. |
 | Google Ads | Pendiente de activar reclamando el crédito de 400 € desde la ficha. |
 
