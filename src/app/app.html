@@ -1,4 +1,4 @@
-<div class="min-h-screen flex flex-col bg-surface text-neutral relative">
+<div class="app-shell flex flex-col bg-surface text-neutral relative">
   <!-- Top Navigation Header -->
   <app-header
     [title]="appConfig.brandName"
@@ -7,7 +7,7 @@
   />
 
   <!-- Main View Router Container -->
-  <main class="flex-1 flex flex-col relative w-full pt-16 sm:pt-20 pb-20 bg-surface">
+  <main class="flex-1 flex flex-col relative w-full pt-16 sm:pt-20 pb-[calc(5rem+env(safe-area-inset-bottom))] bg-surface">
     <router-outlet />
   </main>
 

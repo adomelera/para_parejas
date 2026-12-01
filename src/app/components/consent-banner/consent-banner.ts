@@ -10,7 +10,7 @@ import { AnalyticsService } from '../../services/analytics.service';
   template: `
     @if (visible()) {
       <div
-        class="fixed inset-x-0 bottom-20 sm:bottom-4 z-[60] px-3 sm:px-4 pointer-events-none"
+        class="fixed inset-x-0 bottom-[calc(5rem+env(safe-area-inset-bottom))] sm:bottom-4 z-[60] px-3 sm:px-4 pointer-events-none"
         role="dialog"
         aria-live="polite"
         aria-label="Aviso de cookies"

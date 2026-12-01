@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { BottomNavComponent } from './components/bottom-nav/bottom-nav';
 import { ConsentBannerComponent } from './components/consent-banner/consent-banner';
@@ -7,6 +8,7 @@ import { SiteFooterComponent } from './components/site-footer/site-footer';
 import { APP_CONFIG } from './data/tantra-data';
 import { AnalyticsService } from './services/analytics.service';
 import { SeoService } from './services/seo.service';
+import { installChunkRecovery } from './utils/chunk-recovery';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,9 +21,11 @@ export class App {
   private readonly router = inject(Router);
   private readonly seo = inject(SeoService);
   private readonly analytics = inject(AnalyticsService);
+  private readonly platformId = inject(PLATFORM_ID);
   readonly appConfig = APP_CONFIG;
 
   constructor() {
+    if (isPlatformBrowser(this.platformId)) installChunkRecovery();
     this.seo.start();
     this.analytics.start();
   }

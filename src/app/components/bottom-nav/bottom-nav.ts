@@ -15,7 +15,7 @@ interface NavItem {
   imports: [RouterLink, RouterLinkActive],
   template: `
     <nav
-      class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl border-t border-neutral/8 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
+      class="bottom-bar fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/95 backdrop-blur-xl border-t border-neutral/8 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]"
       role="navigation"
       aria-label="Navegación principal"
     >

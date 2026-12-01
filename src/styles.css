@@ -87,3 +87,24 @@ h1, h2, h3, .font-editorial {
 .pt-safe {
   padding-top: max(0.5rem, env(safe-area-inset-top));
 }
+
+/*
+ * Altura del armazón atada al viewport dinámico: 100vh se queda con la altura
+ * grande en móvil y hace que la barra inferior parezca cortada cuando aparece
+ * la barra de direcciones del navegador.
+ */
+.app-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/*
+ * Barra de navegación inferior: capa propia para que no se quede a medio pintar
+ * mientras el navegador anima la barra de direcciones al hacer scroll.
+ */
+.bottom-bar {
+  transform: translate3d(0, 0, 0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
