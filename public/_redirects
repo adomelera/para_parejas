@@ -1,0 +1,11 @@
+# Redirecciones del sitio anterior (Next.js, 2024-2026) al actual.
+# Se declaran para no perder el poco histórico que Google ya conocía.
+# Formato: origen destino código
+
+# Antigua página biográfica de Ado Melera.
+/ado_melera /espacio 301
+/ado_melera/ /espacio 301
+
+# Antigua página de la clase mensual.
+/clase_tantra /talleres 301
+/clase_tantra/ /talleres 301

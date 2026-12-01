@@ -112,6 +112,7 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 - `npm run build` regenera los artículos y **escribe `public/sitemap.xml`** a partir de las rutas y de los artículos ya publicados. Solo entran los publicados, con `lastmod` real tomado del último commit de cada archivo. El sitemap ya no se edita a mano.
 - `npm run publish` encadena build, despliegue a Cloudflare y **aviso a IndexNow** con las URLs del sitemap. IndexNow cubre Bing, Yandex, Seznam y Naver al instante, sin cuenta ni clave privada: solo requiere el archivo público `<clave>.txt` que ya está en `public/`.
 - Los dos sitemaps antiguos del sitio anterior (`sitemap-0.xml` y `sitemap-index.xml`, ambos 404) se han retirado de Search Console. Ya solo queda `sitemap.xml`, releído el 1 dic 2026 con 10 URLs descubiertas.
+- Las dos URLs del sitio anterior que Google tenía registradas se redirigen con 301 desde `public/_redirects`: `/ado_melera` → `/espacio` y `/clase_tantra` → `/talleres`. Los cinco «páginas con redirección» del informe son las variantes canónicas correctas (www → sin www, http → https, barra final), no errores. El rastro `/cdn-cgi/l/email-protection` de Cloudflare queda bloqueado en `robots.txt`.
 
 **Qué no se puede automatizar en Google**
 

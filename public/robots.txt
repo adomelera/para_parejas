@@ -1,19 +1,24 @@
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 # Rastreadores que alimentan respuestas con búsqueda: si se bloquean, la web
 # deja de poder citarse en ChatGPT, Perplexity o Claude. Se dejan explícitos
 # para que una futura regla general no los tumbe por descuido.
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /cdn-cgi/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: https://tantraparaparejas.com/sitemap.xml
