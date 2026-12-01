@@ -149,8 +149,8 @@ export const PAGE_SEO = {
     description:
       'Lecturas sobre tantra para parejas, vínculo, deseo y tacto consciente. Textos sin dogmas para entender qué ocurre en el cuerpo y en la relación.',
     image: '/images/couple_walking.jpg',
-    imageWidth: 512,
-    imageHeight: 279
+    imageWidth: 1408,
+    imageHeight: 768
   } satisfies PageSeo,
 
   espacio: {
@@ -167,8 +167,8 @@ export const PAGE_SEO = {
     description:
       'Reserva tu plaza en las clases de parejas en Barcelona o solicita una sesión de terapia online. Respuesta en menos de 24 horas y total confidencialidad.',
     image: '/images/couple_walking.jpg',
-    imageWidth: 512,
-    imageHeight: 279
+    imageWidth: 1408,
+    imageHeight: 768
   } satisfies PageSeo,
 
   avisoLegal: {

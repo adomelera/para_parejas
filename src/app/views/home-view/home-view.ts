@@ -74,8 +74,8 @@ import { BookingSubmission } from '../../models/tantra.models';
           <img
             [src]="appConfig.images.hero"
             alt="Pareja conectando conscientemente en Barcelona"
-            width="512"
-            height="279"
+            width="1408"
+            height="768"
             fetchpriority="high"
             decoding="async"
             class="w-full h-full object-cover"
