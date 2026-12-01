@@ -105,8 +105,17 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 ### 4.1 Google Search Console y Bing Webmaster
 
 - Revisar cada semana en Search Console: «Rendimiento» (consultas, clics, posición), «Indexación» y «Experiencia».
-- Cada vez que se publique un artículo nuevo en `/articulos/<slug>`, pedir indexación manual en Search Console y verificar su inclusión en `sitemap.xml`.
 - Mantener Bing Webmaster al día para alimentar Copilot y búsquedas asistidas.
+
+**Qué queda automatizado (1 dic 2026)**
+
+- `npm run build` regenera los artículos y **escribe `public/sitemap.xml`** a partir de las rutas y de los artículos ya publicados. Solo entran los publicados, con `lastmod` real tomado del último commit de cada archivo. El sitemap ya no se edita a mano.
+- `npm run publish` encadena build, despliegue a Cloudflare y **aviso a IndexNow** con las URLs del sitemap. IndexNow cubre Bing, Yandex, Seznam y Naver al instante, sin cuenta ni clave privada: solo requiere el archivo público `<clave>.txt` que ya está en `public/`.
+- Los dos sitemaps antiguos del sitio anterior (`sitemap-0.xml` y `sitemap-index.xml`, ambos 404) se han retirado de Search Console. Ya solo queda `sitemap.xml`, releído el 1 dic 2026 con 10 URLs descubiertas.
+
+**Qué no se puede automatizar en Google**
+
+Google no ofrece API para pedir indexación de páginas normales (la Indexing API solo admite ofertas de empleo y eventos en directo). El aviso automático es el sitemap: Google lo relee solo y descubre ahí las URLs nuevas. «Solicitar indexación» sigue siendo manual y, por el volumen de esta web, basta con usarlo el día que se publica cada artículo.
 
 ### 4.2 Perfil de empresa de Google (Google Business Profile)
 

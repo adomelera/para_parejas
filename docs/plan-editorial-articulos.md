@@ -75,7 +75,7 @@ Datos estructurados por artículo:
 
 **Cómo se mantiene.** El Markdown de `content/articulos/` sigue siendo la fuente. `node scripts/build-articles.mjs` regenera `src/app/data/articles/` (bloques tipados, extracto, tiempo de lectura y preguntas para el JSON-LD). Después, `ng build`.
 
-**Publicación por fecha.** La web solo lista, enlaza e indexa los artículos cuya `publicacion_prevista` ya ha llegado. Los demás se prerenderizan igual, pero con `noindex` y fuera del índice y del sitemap. Basta con reconstruir y desplegar el día de cada publicación: no hay que tocar código. El sitemap se actualiza a mano al publicar cada artículo.
+**Publicación por fecha.** La web solo lista, enlaza e indexa los artículos cuya `publicacion_prevista` ya ha llegado. Los demás se prerenderizan igual, pero con `noindex` y fuera del índice y del sitemap. Basta con lanzar `npm run publish` el día de cada publicación: recompila, regenera el sitemap (solo con los artículos ya publicados y con `lastmod` real), despliega a Cloudflare y avisa a IndexNow para que Bing lo reciba al instante. No hay que tocar código ni editar el sitemap a mano.
 
 ---
 
