@@ -100,6 +100,9 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 | GA4 antigua | Propiedad 457216840 conservada como histórico (~1.800 usuarios en 12 meses), desvinculada de Search Console. |
 | Legal | `/aviso-legal`, `/privacidad` y `/cookies` publicadas y comprobadas en producción (`55e8077`). |
 | Ficha de Google Business | «Ado Melera», reclamada y verificada. 20 reseñas con 5,0 (de masajes). Masajista (principal) + Centro de coaching (adicional), 9 servicios con precio y descripción actualizada. |
+| Enlace de servicios de la ficha | Añadido el 1 dic 2026: apunta a `/talleres`, para que la ficha muestre las fechas de la clase mensual. Pendiente de revisión por Google (hasta 10 minutos). |
+| Primera novedad en la ficha | Publicada el 1 dic 2026 sobre la clase del 16 de diciembre, con botón «Reservar» a `/talleres`. Es la primera publicación del perfil; conviene mantener una al mes. |
+| Enlace corto de reseñas | `https://g.page/r/Cd97zZ-aVOI3EBM/review`. Es el que conviene enviar por WhatsApp tras cada taller o sesión de pareja. |
 | Google Ads | Pendiente de activar reclamando el crédito de 400 € desde la ficha. |
 
 ### 4.1 Google Search Console y Bing Webmaster
@@ -159,13 +162,13 @@ Reglas:
 - Pedirla por WhatsApp a las 24-48 horas, nombrando explícitamente el taller o la sesión de pareja para que el texto de la reseña ayude a diferenciarlo de los masajes.
 - Responder siempre a cada reseña mencionando el servicio («taller de parejas en Barcelona» o «sesión de vínculo»).
 
-Plantillas:
+Plantillas (el enlace es siempre `https://g.page/r/Cd97zZ-aVOI3EBM/review`):
 
 **Taller de tantra para parejas**
-> Hola [nombre], qué gusto compartir el taller del [día] con vosotros. Como la mayoría de reseñas que tengo son de masajes, si os apetece dejar unas líneas contando cómo vivisteis el taller de parejas ayuda muchísimo a que otras parejas se animen: [enlace]. Gracias de verdad.
+> Hola [nombre], qué gusto compartir el taller del [día] con vosotros. Como la mayoría de reseñas que tengo son de masajes, si os apetece dejar unas líneas contando cómo vivisteis el taller de parejas ayuda muchísimo a que otras parejas se animen: https://g.page/r/Cd97zZ-aVOI3EBM/review. Gracias de verdad.
 
 **Terapia de vínculo / sesión de pareja**
-> Hola [nombre], gracias por la sesión de pareja del [día]. Si te apetece, una reseña breve contando cómo fue el acompañamiento ayuda a que otras parejas conozcan este espacio. A tu ritmo: [enlace].
+> Hola [nombre], gracias por la sesión de pareja del [día]. Si te apetece, una reseña breve contando cómo fue el acompañamiento ayuda a que otras parejas conozcan este espacio. A tu ritmo: https://g.page/r/Cd97zZ-aVOI3EBM/review.
 
 ---
 
