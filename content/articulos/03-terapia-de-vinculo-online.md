@@ -4,7 +4,7 @@ slug: "terapia-de-vinculo-online"
 descripcion: "Terapia de pareja online: cómo es una sesión de vínculo por videollamada, qué se trabaja, precios y cuándo encaja."
 palabra_clave: "terapia de pareja online"
 intencion: "informacional y transaccional"
-publicacion_prevista: "2027-01-28"
+publicacion_prevista: "2027-01-14"
 actualizado: "2026-12-01"
 cta: "/sesiones"
 enlaces_internos:

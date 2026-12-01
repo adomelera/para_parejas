@@ -4,7 +4,7 @@ slug: "tantra-para-parejas-que-es"
 descripcion: "Tantra para parejas: qué aporta a una pareja más allá de los clichés, qué no es y qué sí cambia en el día a día."
 palabra_clave: "tantra para parejas"
 intencion: "informacional"
-publicacion_prevista: "2026-12-10"
+publicacion_prevista: "2026-12-01"
 actualizado: "2026-12-01"
 cta: "/talleres"
 enlaces_internos:

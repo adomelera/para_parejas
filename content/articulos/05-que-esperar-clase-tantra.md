@@ -4,7 +4,7 @@ slug: "que-esperar-de-una-clase-de-tantra-para-parejas"
 descripcion: "Clase de tantra para parejas en Barcelona: dos horas, máximo ocho parejas, ropa cómoda y sin intercambio. Qué esperar."
 palabra_clave: "clase de tantra para parejas Barcelona"
 intencion: "informacional y transaccional"
-publicacion_prevista: "2027-02-25"
+publicacion_prevista: "2027-02-11"
 actualizado: "2026-12-01"
 cta: "/talleres"
 enlaces_internos:

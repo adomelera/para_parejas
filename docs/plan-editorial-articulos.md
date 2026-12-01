@@ -2,7 +2,7 @@
 
 **Web:** https://tantraparaparejas.com  
 **Fecha:** 1 de diciembre de 2026  
-**Estado:** seis borradores revisados y alineados con el enfoque de pareja, **ninguno publicado**. La web todavía no tiene sección de artículos.
+**Estado:** sección de artículos en producción. **Artículo 1 publicado el 1 de diciembre de 2026**; los otros cinco quedan programados por fecha y se activan solos al reconstruir y desplegar el día que toca.
 
 ---
 
@@ -22,8 +22,8 @@ Esta carpeta **no entra en el build**. Angular solo compila `src/` y copia `publ
 
 | # | Artículo | Enfoque y rol en el embudo | Palabra clave | Publicación |
 |---|---|---|---|---|
-| 1 | Tantra para parejas: qué es y qué no es | Conceptual y relacional (qué aporta a la pareja y dos caminos de entrada) | «tantra para parejas» | 10 dic 2026 |
-| 2 | Siete ejercicios de conexión para parejas, en casa y sin preparar nada | Práctica cotidiana de baja barrera con puente a taller o sesión | «ejercicios de conexión para parejas» | 14 ene 2027 |
+| 1 | Tantra para parejas: qué es y qué no es | Conceptual y relacional (qué aporta a la pareja y dos caminos de entrada) | «tantra para parejas» | 1 dic 2026 · publicado |
+| 2 | Siete ejercicios de conexión para parejas, en casa y sin preparar nada | Práctica cotidiana de baja barrera con puente a taller o sesión | «ejercicios de conexión para parejas» | 17 dic 2026 |
 | 3 | Terapia de pareja online: cómo funciona y cuándo tiene sentido | Encuadre claro, precios y orientación previa sin compromiso | «terapia de pareja online» | 28 ene 2027 |
 | 4 | Cuando el deseo baja en la pareja: qué mirar sin entrar en pánico | Desculpabilización, dinámica de pareja y pautas prácticas | «deseo sexual bajo en la pareja» | 11 feb 2027 |
 | 5 | Qué esperar de una clase de tantra para parejas en Barcelona | Guía experiencial y logística para llenar el taller mensual en Casa Lazar | «clase de tantra para parejas Barcelona» | 25 feb 2027 |
@@ -63,7 +63,7 @@ Lo que hay que crear:
 6. Editar `app.routes.ts` y `app.routes.server.ts`. La ruta dinámica necesita `getPrerenderParams` para que Angular sepa qué slugs generar en el build.
 7. Añadir cada artículo a `PAGE_SEO` en `seo-data.ts`, con su `title`, `description` y `jsonLd`.
 8. Añadir las URLs a `public/sitemap.xml` con la fecha real de publicación.
-9. Enlazar desde la home (un bloque «Para leer» con tres tarjetas), desde `/talleres` y `/sesiones` (un enlace contextual cada uno) y desde el pie.
+9. Enlazar desde la home (bloque «Para leer» con los dos artículos más recientes), desde `/talleres` y `/sesiones` (un enlace contextual cada uno) y desde el pie.
 
 Datos estructurados por artículo:
 
@@ -73,6 +73,10 @@ Datos estructurados por artículo:
 
 **Esfuerzo estimado:** una sesión de 2-3 horas para la primera publicación (modelo, rutas, vistas, SEO). Cada artículo siguiente son 20-30 minutos de conversión y revisión.
 
+**Cómo se mantiene.** El Markdown de `content/articulos/` sigue siendo la fuente. `node scripts/build-articles.mjs` regenera `src/app/data/articles/` (bloques tipados, extracto, tiempo de lectura y preguntas para el JSON-LD). Después, `ng build`.
+
+**Publicación por fecha.** La web solo lista, enlaza e indexa los artículos cuya `publicacion_prevista` ya ha llegado. Los demás se prerenderizan igual, pero con `noindex` y fuera del índice y del sitemap. Basta con reconstruir y desplegar el día de cada publicación: no hay que tocar código. El sitemap se actualiza a mano al publicar cada artículo.
+
 ---
 
 ## 4. Cuándo publicar
@@ -81,16 +85,18 @@ Datos estructurados por artículo:
 
 **Calendario.** Evita festivos y semanas de taller cargadas. Los miércoles hay clase mensual (tercer miércoles de mes), así que el jueves es buen día para acompañar el movimiento en la ficha y en redes.
 
+El lanzamiento se adelantó al martes 1 de diciembre, el mismo día en que se desplegó la sección. El resto se recolocó para mantener la cadencia quincenal en jueves y no perder los hitos del año: la clase de diciembre, enero con más búsquedas de acompañamiento, San Valentín y la clase de febrero.
+
 | Fecha | Artículo | Por qué esa fecha |
 |---|---|---|
-| Jue 10 dic 2026 | Tantra para parejas: qué es y qué no es | Antes de Navidad y de la clase de diciembre |
-| Jue 14 ene 2027 | Siete ejercicios de conexión para parejas | Enero, propósito y rutina nueva en pareja |
-| Jue 28 ene 2027 | Terapia de pareja online | Enero es el mes con más búsquedas de acompañamiento de pareja |
-| Jue 11 feb 2027 | Cuando el deseo baja en la pareja | Antes de San Valentín, sin nombrarlo |
-| Jue 25 feb 2027 | Qué esperar de una clase de tantra para parejas | Prepara la clase mensual de marzo en Casa Lazar |
-| Jue 11 mar 2027 | Masaje tántrico somático | Cierra el ciclo, filtra el tráfico sensible y conecta tacto personal y de pareja |
+| Mar 1 dic 2026 | Tantra para parejas: qué es y qué no es | **Publicado.** Se adelanta al día del lanzamiento para que la sección no salga vacía |
+| Jue 17 dic 2026 | Siete ejercicios de conexión para parejas | Día siguiente a la clase de diciembre y antes de las fiestas, cuando las parejas pasan más tiempo en casa |
+| Jue 14 ene 2027 | Terapia de pareja online | Enero es el mes con más búsquedas de acompañamiento de pareja |
+| Jue 28 ene 2027 | Cuando el deseo baja en la pareja | Antes de San Valentín, sin nombrarlo |
+| Jue 11 feb 2027 | Qué esperar de una clase de tantra para parejas | Seis días antes de la clase de febrero en Casa Lazar (17 feb) |
+| Jue 25 feb 2027 | Masaje tántrico somático | Cierra el ciclo, filtra el tráfico sensible y conecta tacto personal y de pareja |
 
-Si la sección `/articulos` no está construida antes del 10 de diciembre, el calendario se desplaza entero manteniendo la frecuencia quincenal en jueves.
+Si alguna fecha no se puede cumplir, se desplaza el artículo afectado y los siguientes mantienen la cadencia quincenal en jueves.
 
 ---
 
@@ -126,8 +132,8 @@ Adaptadas de `Estilo.txt` y ajustadas al enfoque práctico y relacional de los s
 |---|---|---|
 | Aprobar los seis textos revisados | Ado | Listo para revisión final |
 | Revisión técnica de estilo, datos y metadatos | Desarrollo | Hecha el 1 dic 2026 |
-| Construir la sección `/articulos` | Desarrollo | Pendiente (2-3 h) |
+| Construir la sección `/articulos` | Desarrollo | Hecha el 1 dic 2026: índice, seis páginas, SEO y sitemap |
 | Fotos propias en horizontal y alta resolución | Ado | Pendiente: hoy solo hay ilustraciones a 512 px |
-| Confirmar fecha de lanzamiento | Ado | Pendiente |
+| Confirmar fecha de lanzamiento | Ado | Confirmada: 1 dic 2026, artículo 1 en producción |
 
 Las fotos propias son la pieza más importante pendiente: cada artículo pide dos o tres imágenes con `alt` descriptivo (sala de Casa Lazar, terraza, futón, aceites, esterillas, sin rostros de clientes). Mientras no existan, pueden publicarse con las ilustraciones actuales y sustituirse en cuanto estén listas.

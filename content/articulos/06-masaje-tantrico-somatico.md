@@ -4,7 +4,7 @@ slug: "masaje-tantrico-somatico-que-es"
 descripcion: "Masaje tántrico somático: un masaje lento con aceite templado en futón, sin finalidad sexual ni masaje genital."
 palabra_clave: "masaje tántrico somático"
 intencion: "informacional y transaccional"
-publicacion_prevista: "2027-03-11"
+publicacion_prevista: "2027-02-25"
 actualizado: "2026-12-01"
 cta: "/sesiones"
 enlaces_internos:

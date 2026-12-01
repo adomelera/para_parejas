@@ -4,7 +4,7 @@ slug: "ejercicios-de-conexion-en-casa"
 descripcion: "Siete ejercicios de conexión para parejas, sin velas ni discursos. De 4 a 15 minutos, para salir del piloto automático."
 palabra_clave: "ejercicios de conexión para parejas"
 intencion: "informacional"
-publicacion_prevista: "2027-01-14"
+publicacion_prevista: "2026-12-17"
 actualizado: "2026-12-01"
 cta: "/reservar"
 enlaces_internos:

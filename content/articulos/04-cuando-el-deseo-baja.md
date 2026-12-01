@@ -4,7 +4,7 @@ slug: "cuando-el-deseo-baja"
 descripcion: "Deseo sexual bajo en la pareja: qué hay detrás, por qué la presión lo empeora y qué revisar juntos sin culpas."
 palabra_clave: "deseo sexual bajo en la pareja"
 intencion: "informacional"
-publicacion_prevista: "2027-02-11"
+publicacion_prevista: "2027-01-28"
 actualizado: "2026-12-01"
 cta: "/sesiones"
 enlaces_internos:

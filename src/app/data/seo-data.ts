@@ -1,5 +1,7 @@
+import { Article } from '../models/article.models';
 import { WorkshopDate } from '../models/tantra.models';
 import { isWorkshopDatePast } from '../utils/workshop-dates';
+import { todayInMadrid } from './articles';
 import { APP_CONFIG, FAQ_DATA, SESSIONS_DATA, WORKSHOP_DATA } from './tantra-data';
 
 export const SITE_URL = 'https://tantraparaparejas.com';
@@ -12,6 +14,9 @@ export interface PageSeo {
   image?: string;
   imageWidth?: number;
   imageHeight?: number;
+  /** Permite dejar en noindex los artículos con fecha futura. */
+  robots?: string;
+  ogType?: 'website' | 'article';
   jsonLd?: unknown[];
 }
 
@@ -139,6 +144,15 @@ export const PAGE_SEO = {
     jsonLd: SERVICES
   } satisfies PageSeo,
 
+  articulos: {
+    title: 'Artículos sobre Tantra, Vínculo y Deseo | Tantra para Parejas',
+    description:
+      'Lecturas sobre tantra para parejas, vínculo, deseo y tacto consciente. Textos sin dogmas para entender qué ocurre en el cuerpo y en la relación.',
+    image: '/images/couple_walking.jpg',
+    imageWidth: 512,
+    imageHeight: 279
+  } satisfies PageSeo,
+
   espacio: {
     title: 'Espacio y Filosofía | Tantra para Parejas Barcelona',
     description:
@@ -184,3 +198,59 @@ export const PAGE_SEO = {
     imageHeight: 848
   } satisfies PageSeo
 };
+
+/** SEO y datos estructurados de un artículo del blog. */
+export function articleSeo(article: Article): PageSeo {
+  const url = `${SITE_URL}/articulos/${article.slug}`;
+  const isPublished = article.publishedAt <= todayInMadrid();
+
+  const blogPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    image: [`${SITE_URL}${article.image}`],
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    inLanguage: 'es-ES',
+    keywords: article.keyword,
+    author: { '@type': 'Person', name: 'Ado Melera', url: SITE_URL },
+    publisher: { '@id': BUSINESS_ID },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url }
+  };
+
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Artículos', item: `${SITE_URL}/articulos` },
+      { '@type': 'ListItem', position: 3, name: article.title, item: url }
+    ]
+  };
+
+  const jsonLd: unknown[] = [blogPosting, breadcrumb];
+
+  if (article.faqs.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: article.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+      }))
+    });
+  }
+
+  return {
+    title: `${article.title} | Tantra para Parejas`,
+    description: article.description,
+    image: article.image,
+    ogType: 'article',
+    robots: isPublished
+      ? undefined
+      : 'noindex, follow',
+    jsonLd
+  };
+}

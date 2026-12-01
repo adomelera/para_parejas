@@ -4,7 +4,8 @@ import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { PageSeo, SITE_URL } from '../data/seo-data';
+import { articleSeo, PageSeo, SITE_URL } from '../data/seo-data';
+import { Article } from '../models/article.models';
 
 const DEFAULT_IMAGE = '/images/for_all.jpg';
 
@@ -34,7 +35,15 @@ export class SeoService {
     while (route.firstChild) {
       route = route.firstChild;
     }
-    return route.snapshot.data['seo'] as PageSeo | undefined;
+
+    const data = route.snapshot.data;
+    const seo = data['seo'] as PageSeo | undefined;
+    if (seo) {
+      return seo;
+    }
+
+    const article = data['article'] as Article | undefined;
+    return article ? articleSeo(article) : undefined;
   }
 
   private apply(seo: PageSeo | undefined): void {
@@ -51,12 +60,13 @@ export class SeoService {
     this.meta.updateTag({ name: 'description', content: seo.description });
     this.meta.updateTag({
       name: 'robots',
-      content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      content:
+        seo.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     });
 
     this.meta.updateTag({ property: 'og:title', content: seo.title });
     this.meta.updateTag({ property: 'og:description', content: seo.description });
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
+    this.meta.updateTag({ property: 'og:type', content: seo.ogType ?? 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: 'Tantra para Parejas' });
     this.meta.updateTag({ property: 'og:locale', content: 'es_ES' });
     this.meta.updateTag({ property: 'og:url', content: canonicalUrl });

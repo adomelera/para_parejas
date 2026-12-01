@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { ArticleCardComponent } from '../../components/article-card/article-card';
 import { BookingFormComponent } from '../../components/booking-form/booking-form';
 import { FaqAccordionComponent } from '../../components/faq-accordion/faq-accordion';
 import { MicroRitualComponent } from '../../components/micro-ritual/micro-ritual';
@@ -17,6 +18,7 @@ import {
   THERAPIST_DATA,
   WORKSHOP_DATA
 } from '../../data/tantra-data';
+import { publishedArticles } from '../../data/articles';
 import { BookingSubmission } from '../../models/tantra.models';
 
 @Component({
@@ -30,7 +32,8 @@ import { BookingSubmission } from '../../models/tantra.models';
     WorkshopCardComponent,
     TherapistBioComponent,
     FaqAccordionComponent,
-    BookingFormComponent
+    BookingFormComponent,
+    ArticleCardComponent
   ],
   template: `
     <div class="flex flex-col w-full">
@@ -363,6 +366,37 @@ import { BookingSubmission } from '../../models/tantra.models';
         </div>
       </section>
 
+      <!-- LECTURAS -->
+      @if (homeArticles.length > 0) {
+        <section class="px-4 sm:px-6 py-12 sm:py-16 max-w-2xl mx-auto w-full flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <span class="text-xs text-secondary uppercase tracking-wider font-semibold">
+              Para leer
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-neutral-dark font-medium">
+              Antes de venir
+            </h2>
+            <p class="text-sm text-neutral-muted leading-relaxed">
+              Textos para entender el enfoque sin prisa, con el cuerpo como punto de partida.
+            </p>
+          </div>
+
+          <div [class]="homeArticles.length > 1 ? 'grid grid-cols-1 gap-4 sm:grid-cols-2' : 'grid grid-cols-1 gap-4'">
+            @for (article of homeArticles; track article.slug) {
+              <app-article-card [article]="article" />
+            }
+          </div>
+
+          <a
+            routerLink="/articulos"
+            class="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-secondary transition-colors hover:text-secondary-hover"
+          >
+            Ver todos los artículos
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </section>
+      }
+
       <!-- FORMULARIO DE RESERVA Y CONTACTO DIRECTO -->
       <section class="bg-surface-container px-4 sm:px-6 py-12 sm:py-16" id="contacto-reserva">
         <div class="max-w-2xl mx-auto flex flex-col gap-5">
@@ -414,6 +448,7 @@ export class HomeViewComponent {
   readonly sessions = SESSIONS_DATA;
   readonly therapist = THERAPIST_DATA;
   readonly faqs = FAQ_DATA;
+  readonly homeArticles = publishedArticles().slice(-2).reverse();
 
   readonly openRitualId = signal<string>('step-1');
   readonly openFaqId = signal<string>('');

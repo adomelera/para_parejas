@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { PAGE_SEO } from './data/seo-data';
+import { articleResolver } from './resolvers/article-resolver';
 
 export const routes: Routes = [
   {
@@ -37,6 +38,19 @@ export const routes: Routes = [
       import('./views/space-view/space-view').then((m) => m.SpaceViewComponent),
     title: PAGE_SEO.espacio.title,
     data: { seo: PAGE_SEO.espacio }
+  },
+  {
+    path: 'articulos',
+    loadComponent: () =>
+      import('./views/articles-view/articles-view').then((m) => m.ArticlesViewComponent),
+    title: PAGE_SEO.articulos.title,
+    data: { seo: PAGE_SEO.articulos }
+  },
+  {
+    path: 'articulos/:slug',
+    loadComponent: () =>
+      import('./views/article-view/article-view').then((m) => m.ArticleViewComponent),
+    resolve: { article: articleResolver }
   },
   {
     path: 'aviso-legal',
