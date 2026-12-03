@@ -52,13 +52,18 @@ export class AnalyticsService {
     }
     this.started = true;
 
-    if (this.consent() === 'granted') {
-      this.loadTag();
-    }
-
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => this.pageView(this.router.url));
+
+    if (this.consent() === 'granted') {
+      this.loadTag();
+      // Si la navegación inicial ya ocurrió, NavigationEnd no se repite:
+      // enviamos la vista de la página actual una sola vez.
+      if (this.router.navigated) {
+        this.pageView(this.router.url);
+      }
+    }
 
     document.addEventListener('click', (event) => {
       const target = event.target as Element | null;
@@ -75,10 +80,11 @@ export class AnalyticsService {
     });
   }
 
-  /** La persona acepta: se guarda y se carga la etiqueta. */
+  /** La persona acepta: se guarda, se carga la etiqueta y se mide la página actual. */
   grant(): void {
     this.setConsent('granted');
     this.loadTag();
+    this.pageView(this.router.url);
   }
 
   /** La persona rechaza o retira el consentimiento: se detiene la medición. */
@@ -158,8 +164,6 @@ export class AnalyticsService {
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
       document.head.appendChild(script);
     }
-
-    this.pageView(this.router.url);
   }
 
   private pageView(url: string): void {
