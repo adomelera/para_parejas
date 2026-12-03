@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { APP_CONFIG } from '../data/tantra-data';
 import { BookingSubmission } from '../models/tantra.models';
+import { AttributionService } from './attribution.service';
 
 export interface ContactRequest extends BookingSubmission {
   /** Sección desde la que se envió el formulario, ya legible. */
@@ -18,6 +19,8 @@ const SERVICE_NAMES: Record<string, string> = {
 
 @Injectable({ providedIn: 'root' })
 export class ContactService {
+  private readonly attribution = inject(AttributionService);
+
   /** Sin access key el formulario no se envía y la UI ofrece WhatsApp. */
   get isConfigured(): boolean {
     return APP_CONFIG.contactForm.accessKey.trim().length > 0;
@@ -62,6 +65,9 @@ export class ContactService {
       body['Comentario'] = request.notes;
     }
     body['Página de origen'] = request.originPage;
+    // Sin cookies: se leyó al entrar y viaja solo en este envío.
+    body['Origen de la visita'] = this.attribution.describe();
+    body['Página de entrada'] = this.attribution.landingPage();
     body['Enviado'] = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' });
 
     const response = await fetch(endpoint, {
