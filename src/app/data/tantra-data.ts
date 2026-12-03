@@ -12,7 +12,8 @@ export const APP_CONFIG = {
   brandName: 'Tantra Para Parejas',
   location: 'Barcelona & Molins de Rei · Sesiones Online y Domicilio',
   tagline: 'Redescubrir la intimidad, la conexión y el placer consciente',
-  heroSubtitle: 'Un espacio sobrio, contemporáneo y libre de dogmas para parejas de todo tipo. Clases grupales en Casa Lazar (Barcelona <M> Bogatell) y sesiones privadas online, en Molins de Rei o a domicilio.',
+  heroSubtitle:
+    'El tantra para parejas es una práctica de presencia, respiración y contacto acordado para volver a miraros con calma. Un espacio sobrio y libre de dogmas para parejas de todo tipo: clases en Casa Lazar (Barcelona <M> Bogatell) y sesiones privadas online, en Molins de Rei o a domicilio.',
   whatsappNumber: '34680760473',
   contactEmail: 'melera.ado@gmail.com',
   // Formulario de contacto: Web3Forms (plan gratuito, 250 envíos al mes).
@@ -233,29 +234,29 @@ export const WORKSHOP_DATA: Workshop = {
 export const SESSIONS_DATA: SessionService[] = [
   {
     id: 'terapia-vinculo',
-    title: 'Modalidad Pareja',
+    title: 'Terapia de vínculo para parejas',
     modalidad: 'Terapia de Vínculo',
     categoryTag: 'Terapia de Vínculo',
     price: 90,
     durationMinutes: 90,
     locationNote: 'Online · A domicilio (Barcelona) · desplazamiento aparte',
     description:
-      'Indicada para momentos de transición, discrepancia en el deseo erótico, estancamiento de la rutina o reconciliación tras crisis afectivas. Mediación somática y diálogo guiado online o en vuestro domicilio, si está cerca de Barcelona.',
+      'Para cuando el deseo va a ritmos distintos, la rutina pesa o algo se quedó sin decir. Un espacio de presencia y cuerpo, sin juicio, para volver a encontraros. Online o en vuestro domicilio, cerca de Barcelona.',
     pack: {
       sessions: 6,
       price: 480,
       validity: '6 meses'
     },
     suitableFor: [
-      'Pérdida o asimetría del deseo erótico',
-      'Monotonía y desconexión por ritmos laborales o crianza',
-      'Dificultad para comunicar fantasías, límites y frenos',
-      'Reconstrucción de la confianza tras una crisis'
+      'El deseo va a ritmos distintos y eso duele',
+      'La rutina y el cansancio os van separando',
+      'Hay cosas que no se dicen y pesan',
+      'Volver a confiar después de un mal momento'
     ],
     benefits: [
-      'Desescalada de tensiones reactivas mediante regulación vagal',
-      'Disponible online o a domicilio, con el desplazamiento aparte',
-      'Protocolos concretos para continuar en casa'
+      'Bajamos el ritmo antes de hablar de nada',
+      'Online o a domicilio, con el desplazamiento aparte',
+      'Prácticas sencillas para seguir en casa'
     ],
     tagColor: 'secondary'
   },

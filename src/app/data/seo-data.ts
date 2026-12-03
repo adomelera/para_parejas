@@ -117,7 +117,7 @@ export const PAGE_SEO = {
   home: {
     title: 'Tantra para Parejas en Barcelona | Clases y Terapia',
     description:
-      'Clases de tantra para parejas en Barcelona y terapia de pareja online. Un espacio somático, sin dogmas y LGTBIQ+ afirmativo. Plazas limitadas.',
+      'Clases de tantra para parejas en Barcelona y terapia de vínculo online. Presencia, respiración y contacto acordado, sin dogmas y LGTBIQ+ afirmativo. Grupos de ocho parejas.',
     image: DEFAULT_IMAGE,
     imageWidth: 1264,
     imageHeight: 848,
