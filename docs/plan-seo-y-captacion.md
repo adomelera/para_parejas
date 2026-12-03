@@ -103,7 +103,7 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 | Enlace de servicios de la ficha | Añadido el 1 dic 2026: apunta a `/talleres`, para que la ficha muestre las fechas de la clase mensual. Pendiente de revisión por Google (hasta 10 minutos). |
 | Calendario de eventos en la ficha | Las siete clases del ciclo publicadas como evento, no como novedad: Google las retira solo al pasar la fecha. La del 16 dic 2026 está visible y las del 20 ene, 17 feb, 17 mar, 21 abr, 19 may y 16 jun quedan programadas dos semanas antes de cada clase. Todas con botón «Reservar» a `/talleres`. |
 | Enlace corto de reseñas | `https://g.page/r/Cd97zZ-aVOI3EBM/review`. Es el que conviene enviar por WhatsApp tras cada taller o sesión de pareja. |
-| Google Ads | Pendiente de activar reclamando el crédito de 400 € desde la ficha. |
+| Google Ads | Pendiente de activar reclamando el crédito de 400 € desde la ficha. Planificación completa en [plan-google-ads.md](plan-google-ads.md). |
 
 ### 4.1 Google Search Console y Bing Webmaster
 
@@ -195,33 +195,18 @@ Google restringe términos y creatividades sugerentes o sexuales. Para proteger 
 - Excluir «masaje tántrico» de las campañas de lanzamiento.
 - Mantener visibles precios, contacto, aviso legal y política de privacidad.
 
-### 6.2 Estructura recomendada
+### 6.2 Resumen del piloto
 
-**Campaña 1 — Talleres presenciales Barcelona**  
-Red: Search. Ubicación: Barcelona + 30 km. Presupuesto: 6-10 €/día. Landing: `/talleres`.
+Detalle completo —palabras clave, negativas, calendario semana a semana, umbrales y decisiones pendientes— en **[plan-google-ads.md](plan-google-ads.md)**. En corto:
 
-- `[taller tantra parejas barcelona]`
-- `"talleres para parejas barcelona"`
-- `"clases para parejas barcelona"`
-- `"taller de parejas barcelona"`
+- **Campaña 1 — Talleres Barcelona.** Búsqueda, Barcelona + 25 km, 6 €/día, destino `/talleres`.
+- **Campaña 2 — Vínculo online.** Búsqueda, España, 5 €/día, destino `/sesiones`.
+- **Campaña 3 — Marca.** Desde la semana 3, 1 €/día.
+- **Sin «masaje tántrico»** en el lanzamiento: es la palabra con más riesgo de rechazo.
+- **Presupuesto:** 400 € propios a 8-10 €/día, más los 400 € del crédito cuando se desbloqueen.
+- **Métrica clave:** coste por conversación (WhatsApp o formulario). Por encima de 25 € sin reservas, se ajusta o se pausa.
 
-**Campaña 2 — Terapia de pareja online y vínculo**  
-Red: Search. Ubicación: España (y foco Barcelona). Presupuesto: 6-10 €/día. Landing: `/sesiones`.
-
-- `[terapia de pareja online]`
-- `"terapia de pareja barcelona"`
-- `"terapia de vinculo pareja"`
-
-**Campaña 3 — Marca**  
-Presupuesto: 1 €/día. `[tantra para parejas barcelona]`, `[ado melera]`, `[tantra para parejas]`.
-
-**Negativas desde el día uno:** gratis, gratuito, curso, formación, certificado, profesor, pdf, libro, descargar, vídeo, youtube, opiniones, empleo, trabajo, swinger, orgía, intercambio de parejas, escorts, prostitución, masaje erótico, relax.
-
-### 6.3 Presupuesto y criterio de decisión
-
-- 30-45 días de prueba a 15-20 €/día total (450-600 €), reclamando previamente el crédito promocional desde la ficha de Google.
-- Revisar términos de búsqueda cada 3 días y añadir negativas.
-- **Métrica clave:** coste por conversación iniciada (WhatsApp o formulario). Si una campaña supera los 25-30 € por conversación sin generar reservas, se ajusta o se pausa.
+Diciembre funciona como prueba real; el presupuesto se juega en enero.
 
 ---
 
@@ -239,7 +224,7 @@ Presupuesto: 1 €/día. `[tantra para parejas barcelona]`, `[ado melera]`, `[ta
 - Construir las rutas `/articulos` y `/articulos/<slug>` en Angular y publicar el Artículo 1.
 - Hacer fotos horizontales en alta resolución del espacio (Casa Lazar / materiales) para la web y la ficha de Google.
 - Pedir reseñas específicas de pareja tras la clase mensual de diciembre usando la plantilla de §4.4.
-- Reclamar el crédito de 400 € de Google Ads, verificar eventos en GA4 y lanzar las campañas de talleres y terapia de pareja.
+- Reclamar el crédito de 400 € de Google Ads, verificar eventos en GA4 y lanzar las campañas de talleres y terapia de pareja, siguiendo [plan-google-ads.md](plan-google-ads.md).
 
 **Días 31-90**
 
@@ -259,7 +244,7 @@ Presupuesto: 1 €/día. `[tantra para parejas barcelona]`, `[ado melera]`, `[ta
 
 1. **Aprobación final** de los seis artículos revisados.
 2. **Fotos del espacio en horizontal y alta resolución** (Casa Lazar, sala, terraza, materiales, sin rostros de clientes).
-3. **Reclamar el crédito de 400 €** desde la ficha de Google Business Profile antes de activar Ads.
+3. **Reclamar el crédito de 400 €** desde la ficha de Google Business Profile antes de activar Ads, y confirmar las condiciones de la promoción (gasto mínimo, plazo y caducidad).
 4. **Aplicar el protocolo de reseñas de pareja** tras cada taller y sesión privada a partir de diciembre.
 
 ---
