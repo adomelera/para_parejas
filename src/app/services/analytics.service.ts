@@ -159,8 +159,11 @@ export class AnalyticsService {
     window.dataLayer = window.dataLayer ?? [];
     window.gtag =
       window.gtag ??
-      function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
+      function gtag() {
+        // gtag.js solo procesa el objeto `arguments`: si se empuja un array
+        // (por ejemplo con `...args`) lo ignora y no envía nada a GA4.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments);
       };
 
     window.gtag('consent', 'default', initial === 'granted' ? GRANTED_STATE : DENIED_STATE);
