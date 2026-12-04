@@ -92,7 +92,7 @@ export const LEGAL_DATA: Record<LegalPageId, LegalPage> = {
         bullets: [
           'Datos que facilitas en el formulario de contacto: nombres, correo electrónico, teléfono opcional, experiencia de interés, modalidad, fecha preferida y comentarios.',
           'El contenido del mensaje si decides escribir por WhatsApp o por correo electrónico.',
-          'Datos técnicos de navegación y analítica solo si aceptas las cookies analíticas: páginas visitadas, dispositivo y origen aproximado de la visita.'
+          'Datos técnicos de navegación agregados (páginas visitadas, dispositivo y origen aproximado de la visita). Sin tu permiso se recogen sin cookies y sin identificadores que permitan reconocerte; si aceptas las cookies analíticas, la visita puede asociarse a un identificador de navegador.'
         ]
       },
       {
@@ -100,7 +100,7 @@ export const LEGAL_DATA: Record<LegalPageId, LegalPage> = {
         bullets: [
           'Responder a tu consulta y gestionar una posible reserva: base jurídica del consentimiento y de la ejecución de la relación solicitada.',
           'Enviarte la confirmación y los datos prácticos del taller o de la sesión: ejecución de la relación contractual.',
-          'Medir el uso de la web para mejorarla: consentimiento que puedes retirar en cualquier momento desde la página de cookies.',
+          'Medir el uso de la web para mejorarla: interés legítimo en conocer de forma agregada y anónima qué contenidos resultan útiles, y consentimiento para las cookies analíticas, que puedes retirar en cualquier momento desde la página de cookies.',
           'Cumplir obligaciones legales, si resultara aplicable: base jurídica del cumplimiento de una obligación legal.'
         ]
       },
@@ -112,7 +112,7 @@ export const LEGAL_DATA: Record<LegalPageId, LegalPage> = {
         bullets: [
           'Web3Forms, para entregar los envíos del formulario por correo electrónico. Puede implicar transferencia a Estados Unidos con garantías contractuales.',
           'Cloudflare, como proveedor de alojamiento y de la red de distribución del sitio.',
-          'Google Analytics, solo si aceptas las cookies analíticas, para elaborar estadísticas agregadas.',
+          'Google Analytics, para elaborar estadísticas agregadas del uso de la web. Las cookies analíticas solo se crean si las aceptas.',
           'Meta (WhatsApp), únicamente si decides escribir por ese canal y conforme a su propia política.'
         ]
       },
@@ -147,22 +147,28 @@ export const LEGAL_DATA: Record<LegalPageId, LegalPage> = {
 
   cookies: {
     title: 'Política de cookies',
-    updated: '30 de noviembre de 2026',
+    updated: '4 de diciembre de 2026',
     intro:
-      'Esta web usa el mínimo de cookies posible. Las analíticas no se activan hasta que las aceptas, y puedes cambiar tu decisión cuando quieras.',
+      'Esta web usa el mínimo de cookies posible. La analítica funciona de forma anónima y sin cookies salvo que las aceptes, y puedes cambiar tu decisión cuando quieras.',
     sections: [
       {
         heading: 'Cookies y almacenamiento que se usan',
         bullets: [
           'tp-cookies (almacenamiento local, no es una cookie de terceros): guarda si aceptaste o rechazaste la analítica. Duración: hasta que borres los datos del navegador. Es necesaria para recordar tu elección.',
-          '_ga y _ga_3GKN6PCWZP (Google Analytics, solo con consentimiento): distinguen visitas y sesiones para elaborar estadísticas agregadas. Duración: hasta 2 años.',
+          '_ga y _ga_EFM9PCGBH6 (Google Analytics, solo si aceptas): distinguen visitas y sesiones para elaborar estadísticas más precisas. Duración: hasta 2 años.',
           'Cookies técnicas de la plataforma de alojamiento (Cloudflare), necesarias para servir la web y protegerla frente a abusos.'
+        ]
+      },
+      {
+        heading: 'Medición sin cookies',
+        paragraphs: [
+          'Si rechazas la analítica o todavía no has decidido, Google Analytics recibe únicamente señales agregadas y sin cookies: cuenta que una página se ha visto, sin guardar nada en tu dispositivo y sin identificar tu navegador ni tus visitas anteriores. Es el modo de consentimiento de Google (Consent Mode v2).'
         ]
       },
       {
         heading: 'Qué no se hace',
         paragraphs: [
-          'No se usan cookies publicitarias ni de perfilado, no se venden datos y no se activa Google Analytics antes de tu aceptación. La web no incorpora píxeles de redes sociales.'
+          'No se usan cookies publicitarias ni de perfilado, no se venden datos y no se crean cookies analíticas antes de tu aceptación. La web no incorpora píxeles de redes sociales.'
         ]
       },
       {

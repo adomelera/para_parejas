@@ -96,7 +96,7 @@ Regla: **una intención, una URL**. El artículo 3 ataca específicamente el for
 |---|---|
 | Search Console | Dominio `tantraparaparejas.com` verificado por DNS. Sitemap enviado y en estado «Correcto». |
 | Bing Webmaster | Sitio importado desde Search Console y sitemap `sitemap.xml` enviado. |
-| GA4 | Propiedad «Tantra para Parejas» (566284637), flujo web https://tantraparaparejas.com, medición `G-3GKN6PCWZP`, vinculada a Search Console. Banner de consentimiento activo. |
+| GA4 | Propiedad «Tantra para Parejas» (566284637), flujo «Web (nuevo)» https://tantraparaparejas.com, medición `G-EFM9PCGBH6`, vinculada a Search Console. Consent Mode v2: la etiqueta se carga siempre con `analytics_storage` denegado por defecto (pings agregados sin cookies) y solo guarda cookies `_ga` si la persona acepta; la publicidad queda siempre denegada. El flujo anterior (16444713557, `G-3GKN6PCWZP`) se conserva por histórico, pero la web ya no lo usa. |
 | GA4 antigua | Propiedad 457216840 conservada como histórico (~1.800 usuarios en 12 meses), desvinculada de Search Console. |
 | Legal | `/aviso-legal`, `/privacidad` y `/cookies` publicadas y comprobadas en producción (`55e8077`). |
 | Ficha de Google Business | «Ado Melera», reclamada y verificada. 20 reseñas con 5,0 (de masajes). Masajista (principal) + Centro de coaching (adicional), 9 servicios con precio y descripción actualizada. |

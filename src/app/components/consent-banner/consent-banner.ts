@@ -19,8 +19,9 @@ import { AnalyticsService } from '../../services/analytics.service';
           class="pointer-events-auto max-w-2xl mx-auto bg-white border border-neutral/10 rounded-2xl shadow-[0_12px_40px_rgba(44,45,42,0.16)] p-4 sm:p-5 flex flex-col gap-3"
         >
           <p class="text-xs sm:text-sm text-neutral-muted leading-relaxed">
-            Uso cookies propias para recordar tu elección y, solo si las aceptas, cookies de Google
-            Analytics para saber qué páginas ayudan a más parejas. No se activan hasta que decidas.
+            Uso una cookie propia para recordar tu elección. Si aceptas, Google Analytics puede
+            guardar cookies para saber qué páginas ayudan a más parejas. Si no aceptas, la medición
+            sigue siendo anónima y sin cookies.
             <a
               routerLink="/cookies"
               class="text-secondary underline underline-offset-2 decoration-secondary/40 hover:decoration-secondary font-medium"
